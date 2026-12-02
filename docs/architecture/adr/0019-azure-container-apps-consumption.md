@@ -1,6 +1,6 @@
 # ADR-0019: Azure Container Apps (Consumption plan) for cloud hosting
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question H2, [ADR-0005](0005-local-orchestration-aspire-after-spike.md), [ADR-0013](0013-on-behalf-of-token-exchange.md), [ADR-0015](0015-secrets-user-secrets-managed-identity.md), [ADR-0016](0016-apim-consumption-zero-cost.md), [ADR-0017](0017-own-yarp-gateway.md), question E5
 

@@ -1,6 +1,6 @@
 # ADR-0020: Network — identity is the perimeter
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question E5, [ADR-0012](0012-mcp-server-validates-tokens-gateway-too.md), [ADR-0014](0014-roles-checked-in-three-places.md), [ADR-0015](0015-secrets-user-secrets-managed-identity.md), [ADR-0016](0016-apim-consumption-zero-cost.md), [ADR-0019](0019-azure-container-apps-consumption.md)
 

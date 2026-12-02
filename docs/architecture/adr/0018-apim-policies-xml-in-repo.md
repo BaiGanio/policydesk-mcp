@@ -1,6 +1,6 @@
 # ADR-0018: APIM policies as XML files in the repo
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question D4, [ADR-0014](0014-roles-checked-in-three-places.md), [ADR-0016](0016-apim-consumption-zero-cost.md), questions H3, H4
 

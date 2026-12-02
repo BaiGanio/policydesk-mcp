@@ -31,6 +31,7 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0015](0015-secrets-user-secrets-managed-identity.md) | Secrets: user-secrets locally, managed identity in Azure | Accepted |
 | [0016](0016-apim-consumption-zero-cost.md) | APIM Consumption in front of the API only, and the €0 rule | Accepted |
 | [0017](0017-own-yarp-gateway.md) | Own YARP gateway, locally and in front of the MCP server | Accepted |
-| [0018](0018-apim-policies-xml-in-repo.md) | APIM policies as XML files in the repo | Proposed |
-| [0019](0019-azure-container-apps-consumption.md) | Azure Container Apps (Consumption plan) for cloud hosting | Proposed |
-| [0020](0020-network-identity-is-the-perimeter.md) | Network — identity is the perimeter | Proposed |
+| [0018](0018-apim-policies-xml-in-repo.md) | APIM policies as XML files in the repo | Accepted |
+| [0019](0019-azure-container-apps-consumption.md) | Azure Container Apps (Consumption plan) for cloud hosting | Accepted |
+| [0020](0020-network-identity-is-the-perimeter.md) | Network — identity is the perimeter | Accepted |
+| [0021](0021-official-mcp-sdk-streamable-http-only.md) | Official MCP C# SDK, Streamable HTTP only | Proposed |

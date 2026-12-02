@@ -134,3 +134,8 @@ A: Identity is the perimeter. Every Azure data service has passwords and keys tu
 
 **Q: What would you do with a budget?**
 A: Put the Container Apps environment in a VNet, add private endpoints for SQL, Service Bus, Key Vault and storage, and use a VNet-capable APIM tier. Then the API is internal only and APIM cannot be bypassed.
+
+## ADR-0021 — MCP SDK and transport
+
+**Q: Why no stdio transport?**
+A: stdio has no OAuth; the server takes credentials from the environment. That would be a side door around the gateway, tokens and roles. With Streamable HTTP only, every client takes the same secure path, and what we test is what we run.
