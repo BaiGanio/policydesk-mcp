@@ -139,3 +139,8 @@ A: Put the Container Apps environment in a VNet, add private endpoints for SQL, 
 
 **Q: Why no stdio transport?**
 A: stdio has no OAuth; the server takes credentials from the environment. That would be a side door around the gateway, tokens and roles. With Streamable HTTP only, every client takes the same secure path, and what we test is what we run.
+
+## ADR-0022 — Stateless MCP server
+
+**Q: Does your MCP server keep sessions?**
+A: No. The MCP spec version 2026-07-28 removed protocol-level sessions: every request is a standalone HTTP POST. If the server needs user input mid-call, it returns "input required" and the client retries with the answer. So any replica can serve any request, which fits scale to zero and gateways without sticky routing.

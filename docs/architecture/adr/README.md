@@ -34,4 +34,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0018](0018-apim-policies-xml-in-repo.md) | APIM policies as XML files in the repo | Accepted |
 | [0019](0019-azure-container-apps-consumption.md) | Azure Container Apps (Consumption plan) for cloud hosting | Accepted |
 | [0020](0020-network-identity-is-the-perimeter.md) | Network — identity is the perimeter | Accepted |
-| [0021](0021-official-mcp-sdk-streamable-http-only.md) | Official MCP C# SDK, Streamable HTTP only | Proposed |
+| [0021](0021-official-mcp-sdk-streamable-http-only.md) | Official MCP C# SDK, Streamable HTTP only | Accepted |
+| [0022](0022-stateless-mcp-server.md) | Stateless MCP server | Proposed |

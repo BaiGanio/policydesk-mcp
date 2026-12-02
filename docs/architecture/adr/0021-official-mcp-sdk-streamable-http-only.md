@@ -1,6 +1,6 @@
 # ADR-0021: Official MCP C# SDK, Streamable HTTP only
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question B2, [ADR-0003](0003-mcp-server-separate-program.md), [ADR-0012](0012-mcp-server-validates-tokens-gateway-too.md), [ADR-0017](0017-own-yarp-gateway.md), question B3
 
