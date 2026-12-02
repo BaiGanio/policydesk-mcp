@@ -309,3 +309,14 @@ A: Ollama with `bge-m3` locally and Azure OpenAI `text-embedding-3-small` in Azu
 
 **Q: How do you test RAG without a model in CI?**
 A: A deterministic fake embedding generator: the same text always gives the same vector. Tests check the pipeline (chunking, storing, filtering, ranking order for known vectors), not the model. A real model runs only locally and in an optional end-to-end job.
+
+## ADR-0039 — Access rights in RAG
+
+**Q: How do you stop RAG from leaking documents a user may not see?**
+A: Each document's allowed groups are copied into the index. Search filters by the user's groups from the token **before** ranking, with exact search, so the filter never removes the top results after the fact. Deny by default: no groups means nobody sees it. The same filter guards search and document resources. Tests prove a user without the group gets nothing.
+
+**Q: What is the Entra "groups overage" problem?**
+A: If a user is in too many groups, Entra leaves the groups out of the token and adds an overage marker; the app must then call Microsoft Graph. We avoid it by emitting only groups assigned to the application.
+
+**Q: Why filter before ranking?**
+A: With an approximate vector index you get the top N first and then filter; if most are forbidden, the user gets few or no results. With exact search and a SQL filter in the same query, ranking only sees allowed chunks.

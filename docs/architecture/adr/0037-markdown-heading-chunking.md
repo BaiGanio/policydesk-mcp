@@ -1,6 +1,6 @@
 # ADR-0037: Markdown first, chunk by headings with a size cap
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question G4, [ADR-0006](0006-sql-server-everywhere.md), [ADR-0034](0034-connector-adapters-common-document-model.md), questions G5, G6
 

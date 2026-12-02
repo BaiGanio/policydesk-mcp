@@ -78,7 +78,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **G3. Hosting of connectors and pipeline.** Background services in a worker, Azure Functions, or Container Apps jobs? → [ADR-0036](adr/0036-connectors-as-scheduled-jobs.md)
 **G4. Parsing and chunking.** Markdown only first, PDF later? Chunk size and overlap? → [ADR-0037](adr/0037-markdown-heading-chunking.md)
 **G5. Embeddings and index.** Ollama locally / Azure OpenAI in cloud? pgvector or Azure AI Search? → Index store: SQL Server vectors, [ADR-0006](adr/0006-sql-server-everywhere.md). Embedding provider: [ADR-0038](adr/0038-embeddings-ollama-local-azure-openai.md).
-**G6. Access rights.** How do document permissions travel to the index and get applied at query time?
+**G6. Access rights.** How do document permissions travel to the index and get applied at query time? → [ADR-0039](adr/0039-document-groups-filter-in-sql.md)
 
 ## H. Hosting, infra, delivery
 
