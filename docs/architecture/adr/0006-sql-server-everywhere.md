@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-02
+- **Clarification (2026-12-02):** "one server" means one SQL Server with **one database per program** (API, Worker), as [ADR-0002](0002-three-programs-modular-inside.md) rule 3 requires. The Azure SQL free offer allows up to 10 free databases.
 - **Related:** open questions C3, G5, [ADR-0005](0005-local-orchestration-aspire-after-spike.md) (spike S1)
 
 ## Context

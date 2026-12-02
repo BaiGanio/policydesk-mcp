@@ -179,3 +179,11 @@ A: Tool annotations like `destructiveHint` are hints. Some clients auto-approve.
 
 **Q: Minimal APIs or controllers?**
 A: Minimal APIs. Each vertical slice maps its own endpoint, with typed results so the OpenAPI document shows every response, and Problem Details for errors. OpenAPI comes from the built-in `Microsoft.AspNetCore.OpenApi` package and is checked in CI.
+
+## ADR-0027 — API versioning
+
+**Q: How do you version APIs?**
+A: Major version in the URL path (`/v1`). A new major version only for breaking changes; additive changes stay. The old version sends `Deprecation` and `Sunset` headers and lives for at least one more release. In APIM, each path version is an APIM version, and non-breaking changes are revisions that we test before making them current.
+
+**Q: What is the difference between an APIM version and a revision?**
+A: A version is a separate contract that consumers choose (`/v1`, `/v2`). A revision is a non-breaking change to one version, deployed side by side, tested, and then made current. Consumers do not notice it.

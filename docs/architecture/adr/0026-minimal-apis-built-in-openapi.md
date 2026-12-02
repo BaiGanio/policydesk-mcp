@@ -1,6 +1,6 @@
 # ADR-0026: Minimal APIs with built-in OpenAPI
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question C1, [ADR-0008](0008-vertical-slices-per-module.md), [ADR-0009](0009-light-cqrs-plain-handlers-ef-core.md), [ADR-0010](0010-one-solution-repo-layout.md), questions C2, C4
 

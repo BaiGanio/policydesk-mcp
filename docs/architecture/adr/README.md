@@ -35,8 +35,9 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0019](0019-azure-container-apps-consumption.md) | Azure Container Apps (Consumption plan) for cloud hosting | Accepted |
 | [0020](0020-network-identity-is-the-perimeter.md) | Network — identity is the perimeter | Accepted |
 | [0021](0021-official-mcp-sdk-streamable-http-only.md) | Official MCP C# SDK, Streamable HTTP only | Accepted |
-| [0022](0022-stateless-mcp-server.md) | Stateless MCP server | Proposed |
-| [0023](0023-task-shaped-mcp-tools.md) | Few task-shaped MCP tools, with a design guideline | Proposed |
-| [0024](0024-full-mcp-feature-coverage.md) | Show all of MCP — tools, resources, prompts, and a feature map | Proposed |
-| [0025](0025-ai-risks-server-enforced-confirmation.md) | AI-specific risks — server-enforced write confirmation | Proposed |
-| [0026](0026-minimal-apis-built-in-openapi.md) | Minimal APIs with built-in OpenAPI | Proposed |
+| [0022](0022-stateless-mcp-server.md) | Stateless MCP server | Accepted |
+| [0023](0023-task-shaped-mcp-tools.md) | Few task-shaped MCP tools, with a design guideline | Accepted |
+| [0024](0024-full-mcp-feature-coverage.md) | Show all of MCP — tools, resources, prompts, and a feature map | Accepted |
+| [0025](0025-ai-risks-server-enforced-confirmation.md) | AI-specific risks — server-enforced write confirmation | Accepted |
+| [0026](0026-minimal-apis-built-in-openapi.md) | Minimal APIs with built-in OpenAPI | Accepted |
+| [0027](0027-url-path-versioning.md) | API versioning in the URL path | Proposed |

@@ -1,6 +1,6 @@
 # ADR-0023: Few task-shaped MCP tools, with a design guideline
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question B4, [ADR-0003](0003-mcp-server-separate-program.md), [ADR-0014](0014-roles-checked-in-three-places.md), [ADR-0016](0016-apim-consumption-zero-cost.md), questions E6, I3
 

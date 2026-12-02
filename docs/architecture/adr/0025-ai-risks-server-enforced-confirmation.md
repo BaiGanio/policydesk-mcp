@@ -1,6 +1,6 @@
 # ADR-0025: AI-specific risks — server-enforced write confirmation
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question E6, [ADR-0013](0013-on-behalf-of-token-exchange.md), [ADR-0014](0014-roles-checked-in-three-places.md), [ADR-0022](0022-stateless-mcp-server.md), [ADR-0023](0023-task-shaped-mcp-tools.md), [ADR-0024](0024-full-mcp-feature-coverage.md)
 

@@ -1,6 +1,6 @@
 # ADR-0022: Stateless MCP server
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question B3, [ADR-0019](0019-azure-container-apps-consumption.md), [ADR-0021](0021-official-mcp-sdk-streamable-http-only.md), question E6
 

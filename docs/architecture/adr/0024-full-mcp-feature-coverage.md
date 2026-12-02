@@ -1,6 +1,6 @@
 # ADR-0024: Show all of MCP — tools, resources, prompts, and a feature map
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question B6, [ADR-0014](0014-roles-checked-in-three-places.md), [ADR-0022](0022-stateless-mcp-server.md), [ADR-0023](0023-task-shaped-mcp-tools.md), questions E6, G6
 
