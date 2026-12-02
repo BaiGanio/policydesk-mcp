@@ -325,3 +325,11 @@ A: With an approximate vector index you get the top N first and then filter; if 
 
 **Q: Can you run the Azure embedding model locally?**
 A: No, it is cloud-only. For the owner's machine, local code calls Azure OpenAI with the developer's own Entra login, so search behaves exactly like the cloud. Visitors use a free local model (Ollama), and tests use a fake. All three sit behind one interface and one vector size (1024).
+
+## ADR-0041 — Bicep and azd
+
+**Q: How do you manage infrastructure?**
+A: Bicep, run through azd. Everything is in code, including Entra app registrations (Microsoft Graph Bicep extension). `azd up` creates and deploys; `azd down --purge` removes everything, which keeps the cloud bill at zero between sessions. Aspire generates the starting Bicep for the apps; we own and review it after that.
+
+**Q: Why not Terraform?**
+A: We are Azure-only, Bicep needs no state file, and it plugs into Aspire and azd. For multi-cloud I would use Terraform with remote state and locking.

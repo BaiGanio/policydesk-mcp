@@ -11,7 +11,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 | Id | Question | Time limit | Decides |
 |---|---|---|---|
-| S1 | Do .NET 11, the MCP C# SDK, Aspire and Testcontainers work together? Can the owner work with Aspire? Does SQL Server 2025 run on the Mac with a vector query? Does the Azure SQL free offer accept `VECTOR`? | 2–3 h | [ADR-0004](adr/0004-dotnet-11.md) fallback, [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md), [ADR-0006](adr/0006-sql-server-everywhere.md) |
+| S1 | Do .NET 11, the MCP C# SDK, Aspire and Testcontainers work together? Can the owner work with Aspire? Does SQL Server 2025 run on the Mac with a vector query? Does `azd` deploy the Aspire app to Container Apps, and how is the Bicep generated? Does the Azure SQL free offer accept `VECTOR`? | 2–3 h | [ADR-0004](adr/0004-dotnet-11.md) fallback, [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md), [ADR-0006](adr/0006-sql-server-everywhere.md) |
 | S2 | Does MCP Inspector log in through Keycloak with PKCE and call one tool on the MCP server, with the token audience checked? How does the MCP C# SDK serve the resource metadata? Does Keycloak token exchange turn that token into an API token? Does the SDK support "input required" (elicitation) in stateless mode? | 2–3 h | [ADR-0012](adr/0012-mcp-server-validates-tokens-gateway-too.md), [ADR-0013](adr/0013-on-behalf-of-token-exchange.md), [ADR-0022](adr/0022-stateless-mcp-server.md) |
 
 ---
@@ -84,7 +84,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 **H1. Local orchestration.** Docker Compose or Aspire (formerly .NET Aspire) AppHost? → [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md) (waits for spike S1)
 **H2. Cloud hosting.** Azure Container Apps, App Service, AKS, or the k3s homelab for some parts? → [ADR-0019](adr/0019-azure-container-apps-consumption.md)
-**H3. Infrastructure as code.** Bicep, Terraform, or `azd`?
+**H3. Infrastructure as code.** Bicep, Terraform, or `azd`? → [ADR-0041](adr/0041-bicep-and-azd.md)
 **H4. CI/CD.** GitHub Actions. Which checks run on every PR?
 **H5. Cost guardrails.** Budget alert, teardown script, which resources may stay. → €0 rule in [ADR-0016](adr/0016-apim-consumption-zero-cost.md)
 

@@ -1,6 +1,6 @@
 # ADR-0040: Embeddings — text-embedding-3-large in Azure, owner dev uses Azure too
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Amends:** [ADR-0038](0038-embeddings-ollama-local-azure-openai.md) (model choice and local provider rule)
 - **Related:** open question G5, [ADR-0016](0016-apim-consumption-zero-cost.md) (€0 rule), [ADR-0020](0020-network-identity-is-the-perimeter.md)
