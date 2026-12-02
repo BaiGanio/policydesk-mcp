@@ -2,59 +2,69 @@
 
 ## What this repo is
 
-A personal workbench project. It explores how AI agents connect to business systems through MCP servers, an API gateway, events and connectors. Fake insurance domain. See `docs/vision.md`.
+A personal workbench project. It explores how AI agents (and people) connect to business systems through MCP servers, gateways, events and connectors. Fake insurance domain. See `docs/vision.md`.
 
-## Current phase: 0 — architecture brainstorming
+## Current phase: 1 — implementation
 
-**Do not write application code yet.** No projects, no packages, no scaffolding.
+Phase 0 (architecture) is done. Follow `docs/plan.md`. Start with spikes S1 and S2, then Phase 1 (walking skeleton).
 
-The goal of this phase:
-1. Agree on quality attributes, architecture style and logical components.
-2. Make the decisions in `docs/architecture/open-questions.md`, one by one, and record each as an ADR in `docs/architecture/adr/`.
-3. Write `docs/plan.md`: what we build, in which order, with what, and why.
+Key docs:
+- Plan: `docs/plan.md` · Architecture: `README.md` ("Architecture at a glance"), `docs/architecture/overview.md`
+- Decisions: `docs/architecture/adr/` (index in its README) · Open items: `docs/architecture/open-questions.md` (I3 still open)
+- Guidelines: `docs/guidelines/` (MCP tool design, definition of done) · Interview notes: `docs/interview-notes.md`
 
-Follow `docs/sessions/01-architecture-brainstorm.md`. Phase 0 ends only when the owner says the plan is accepted.
+## Commands
 
-## How to run the brainstorm
+Not all exist yet; they appear as Phase 1 builds them.
+- Build: `dotnet build PolicyDesk.slnx` · Test: `dotnet test PolicyDesk.slnx`
+- Run locally: `aspire run` (from `src/PolicyDesk.AppHost`) · Desk app: `ng serve` (in `ui/desk`)
+- Azure: `azd up` · `azd down --purge` (always tear down after a session)
+- Demo prep: `./demo/prepare.sh`
 
-- Take **one topic at a time.** Do not dump all questions at once.
-- For each decision: give **at most 2 real options**, the trade-offs that matter, and **your recommendation**. Then wait for the owner.
-- Ask "why" questions. Challenge weak choices. This is a discussion, not a form.
-- Write the ADR **right after** a decision. Status `Proposed` until the owner accepts, then `Accepted`.
-- With each new ADR, add a short question and answer to `docs/interview-notes.md`.
-- When an ADR adds, removes or changes a component or a connection, update the "Architecture at a glance" diagram in `README.md` and `docs/architecture/overview.md`.
-- Keep `open-questions.md` up to date: link each closed question to its ADR.
-- If a decision depends on another one, say so and do the other one first.
-- **€0 rule:** the Azure target is €0 per month. Before any decision that adds an Azure resource, state the tier and its price per hour and per month, and offer the free option first. Any paid resource needs the owner's explicit OK. See ADR-0016.
-- Check facts that change often (library versions, Azure tiers and prices, MCP spec, SDK APIs) against current docs before you recommend them. Say when you are not sure.
+## Who does what
+
+- **The owner writes the code.**
+- **Claude** writes, for each issue: the GitHub issue text and a **GitHub Wiki guide** (what to build, every class and interface with its job, code hints or code, diagrams, the 3–5 tests, done-when, commit message). Claude reviews the owner's diffs and answers questions.
+- Draft one issue + guide, wait for the owner's review, then continue the same way.
+
+## Workflow per change
+
+1. Work from a GitHub issue (ADR-0048). Branch `<type>/<issue>-<short-name>`.
+2. Test-first items (ADR-0045): the failing tests come first, then the code. Bug fixes start with a failing test.
+3. **Test budget (ADR-0052): 3–5 obvious tests per task.** Put every other test idea in the milestone's carry-forward issue. Do not choke the work with tests.
+4. Tick the definition of done (`docs/guidelines/definition-of-done.md`).
+5. Small diffs, small PRs, squash merge (ADR-0046). The owner reviews every diff.
+
+## Owner's standing requests (always)
+
+- **Commit message after every file or code change**, in a code block, Conventional Commits: `type(scope): short summary`, blank line, short "why" body (ADR-0047). One message covers all uncommitted changes.
+- **Diagrams wherever they help** (flows, components, sequences, states), as Mermaid. Update the README "Architecture at a glance" and `overview.md` when a component or connection changes.
+- **An ADR for every decision** (template `docs/architecture/adr/0000-template.md`, status `Proposed` until the owner accepts). **An interview note** in `docs/interview-notes.md` for every new ADR.
+- Decisions: one topic at a time, **at most 2 options**, trade-offs, your recommendation, and the **time cost to the demo**. Then wait.
+- Check fast-changing facts (versions, prices, specs, licenses) against current docs before recommending. Say when unsure.
+
+## Never without the owner's explicit OK
+
+Commit, push, merge, tag, create GitHub issues/labels/milestones/releases, change repo settings, deploy to Azure, or create any paid resource.
+
+## Do not touch without asking
+
+- The decision text of an accepted ADR (write a new ADR that amends or supersedes it).
+- Committed contract files (OpenAPI, event examples, MCP snapshots) without a reason in the PR.
+- Tiers/SKUs in `infra/` (€0 rule).
+- Role, scope and group names in the Keycloak realm file and the Entra definitions.
+
+## Always keep
+
+- **Neutrality:** never name a real company, organisation or person in code, docs, commit messages, issues or PRs. Fake names and fake data only.
+- **€0 rule (ADR-0016):** the Azure target is €0 per month. Before adding an Azure resource, state tier and price per hour and per month, and offer the free option first. Only Azure OpenAI embeddings are approved as paid (ADR-0038, ADR-0040).
+- **No secrets in the repo. Ever.** Managed identity in Azure, user-secrets locally (ADR-0015).
+- **Tests prove behavior. Never weaken a test to make it pass.**
 
 ## Writing rules
 
 - Simple English: short sentences, active voice, one idea per sentence. Explain a hard word right after it.
 - Concrete over vague: real names, real commands, real examples.
-- **Diagrams wherever they help** (flows, components, sequences, states), as Mermaid or plain-text boxes in Markdown.
-- ADRs use the template in `docs/architecture/adr/0000-template.md`.
-
-## Neutrality rule
-
-This is a personal project, related to no one. Keep it neutral: **never** name a real company, organisation or person in code, docs, commit messages, issues or PRs. Use fake names and fake data only.
-
-## Commit messages (applies now)
-
-After **every** file or code change, end your reply with a ready-to-use commit message for that change, in a code block.
-- The owner commits. You do not commit unless the owner asks.
-- Format: Conventional Commits, `type(scope): short summary` (for example `docs(adr): add context diagram`), then a blank line and a short body with the "why" if it helps. See ADR-0047.
-- One message covers all changes not yet committed.
-
-## Owner's way of working (for later phases)
-
-- Spec and plan first. Then small steps, small diffs, small PRs.
-- The owner reviews every diff.
-- Tests prove behavior. Never weaken a test to make it pass.
-- Test-first items (ADR-0045): first a diff with only the failing tests, for the owner to review; then the code. Bug fixes start with a failing test.
-- **Test budget (ADR-0052): 3–5 obvious tests per task.** Put every other test idea in the milestone's carry-forward issue. Do not choke the work with tests.
-- No secrets in the repo. Ever.
-- Commit or push only when the owner asks.
 
 ## Owner's background
 

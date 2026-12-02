@@ -1,6 +1,6 @@
 # ADR-0053: Angular desk app on GitHub Pages
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Supersedes:** [ADR-0007](0007-no-own-ui-for-now.md)
 - **Related:** open question K1, [ADR-0011](0011-keycloak-local-entra-id-azure.md), [ADR-0014](0014-roles-checked-in-three-places.md), [ADR-0016](0016-apim-consumption-zero-cost.md) (€0 rule), [ADR-0017](0017-own-yarp-gateway.md), [ADR-0043](0043-resilience-and-idempotency-keys.md), [ADR-0050](0050-github-actions-ci-manual-deploy.md), [ADR-0052](0052-test-budget-and-carry-forward.md)

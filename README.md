@@ -82,9 +82,7 @@ More detail: [docs/architecture/overview.md](docs/architecture/overview.md).
 
 ## Status
 
-**Phase 0 — architecture brainstorming. There is no code yet.**
-
-We first agree on the architecture style, the logical components and the main decisions (as ADRs). Then we write a plan. Code starts after the plan is accepted.
+**Phase 1 — implementation.** Phase 0 (architecture) is done: 52 decisions as ADRs and an accepted [plan](docs/plan.md). Next: spikes S1 and S2, then the walking skeleton (v0.1.0).
 
 Progress: see the [ADR index](docs/architecture/adr/README.md) and [open questions](docs/architecture/open-questions.md).
 

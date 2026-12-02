@@ -66,4 +66,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0050](0050-github-actions-ci-manual-deploy.md) | GitHub Actions CI, manual deploy with nightly teardown, public repo | Accepted |
 | [0051](0051-one-root-claude-md-for-phase-1.md) | One root CLAUDE.md for the implementation phases | Accepted |
 | [0052](0052-test-budget-and-carry-forward.md) | Test budget: 3–5 tests per task, the rest in a carry-forward issue | Accepted |
-| [0053](0053-angular-desk-app-github-pages.md) | Angular desk app on GitHub Pages | Proposed |
+| [0053](0053-angular-desk-app-github-pages.md) | Angular desk app on GitHub Pages | Accepted |

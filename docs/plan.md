@@ -1,6 +1,6 @@
 # Plan — PolicyDesk MCP
 
-- **Status:** Proposed (waits for the owner's "accepted", session 01 step 7)
+- **Status:** Accepted (owner, 2026-12-02)
 - **Date:** 2026-12-02
 - **Replaces:** [roadmap-draft.md](roadmap-draft.md)
 - **Inputs:** [vision](vision.md), [architecture overview](architecture/overview.md), [ADRs](architecture/adr/README.md), [open questions](architecture/open-questions.md)
