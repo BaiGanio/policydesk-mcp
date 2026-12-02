@@ -24,7 +24,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **A2. Code structure inside a service.** Layered / Clean Architecture / vertical slices? → [ADR-0008](adr/0008-vertical-slices-per-module.md)
 - Question: how much structure does a small learning project need?
 
-**A3. Repo layout.** One solution with `src/`, `tests/`, `infra/`, `docs/`? Project naming?
+**A3. Repo layout.** One solution with `src/`, `tests/`, `infra/`, `docs/`? Project naming? → [ADR-0010](adr/0010-one-solution-repo-layout.md)
 
 **A4. .NET version.** .NET 10 (LTS, supported until Nov 2028) or .NET 11 (STS, newer features, shorter support)? The local SDK is 11.0.100. → [ADR-0004](adr/0004-dotnet-11.md)
 

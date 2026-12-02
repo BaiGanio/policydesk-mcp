@@ -1,6 +1,6 @@
 # ADR-0009: Light CQRS with plain handlers and EF Core
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open questions A5, C3 (data access), [ADR-0006](0006-sql-server-everywhere.md), [ADR-0008](0008-vertical-slices-per-module.md), question F2
 
