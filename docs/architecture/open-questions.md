@@ -97,7 +97,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
   - Repo public or private (GitHub Actions free minutes).
   - Draft layers: unit (xUnit v3); integration (Testcontainers, ASP.NET Core test server); fakes (WireMock.Net, Azurite); contract (OpenAPI drift + oasdiff, event and MCP snapshots with Verify, permission matrix); architecture tests; end-to-end (Aspire testing + MCP client).
 
-**I4. Definition of done** for a feature.
+**I4. Definition of done** for a feature. → [ADR-0044](adr/0044-definition-of-done.md), [checklist](../guidelines/definition-of-done.md)
 **I5. Test-first (TDD) or test-after?** Strict TDD everywhere, or TDD for domain logic and test-after for wiring and infrastructure?
 
 ## J. Working style

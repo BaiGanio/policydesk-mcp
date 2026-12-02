@@ -352,3 +352,8 @@ A: In the caller, with timeouts, jittered exponential backoff and a circuit brea
 
 **Q: How do HTTP and messaging idempotency fit together?**
 A: Idempotency keys protect the HTTP write; the outbox makes the event part of the same transaction; the inbox protects the consumer. Together: no duplicate writes, no lost events, no duplicate side effects.
+
+## ADR-0044 — Definition of done
+
+**Q: How do you make sure architecture rules are followed in daily work?**
+A: A definition-of-done checklist in every PR: behaviour tests, contracts, permission matrix, security (secrets, personal data, idempotency, confirmation), observability, docs, cost and demo. Items that do not apply are marked "n/a" with a reason. Automated checks (contract diff, matrix test, secret scan) back the most important items.
