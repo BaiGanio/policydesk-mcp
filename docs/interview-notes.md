@@ -301,3 +301,11 @@ A: Not with a timer in an always-on app: min replicas = 1 burns the free grant (
 
 **Q: How do you chunk documents for RAG?**
 A: By structure, not by fixed size. One chunk per section under a heading, split further at paragraph and sentence boundaries if it is too long, with a small overlap. Each chunk carries its heading path, which we embed together with the text and return in results, so answers can cite "Section 4.2". On update we replace all chunks of the old version in one transaction. Golden-file tests check the splitter.
+
+## ADR-0038 — Embeddings
+
+**Q: Which embedding model do you use, and how do you handle different models per environment?**
+A: Ollama with `bge-m3` locally and Azure OpenAI `text-embedding-3-small` in Azure, behind one `IEmbeddingGenerator` interface. Both return 1024 dimensions (we request 1024 from Azure OpenAI), so the SQL column is the same. Each environment has its own index; we never mix vectors from different models, and each chunk stores the model that embedded it. Changing models means a full re-index.
+
+**Q: How do you test RAG without a model in CI?**
+A: A deterministic fake embedding generator: the same text always gives the same vector. Tests check the pipeline (chunking, storing, filtering, ranking order for known vectors), not the model. A real model runs only locally and in an optional end-to-end job.

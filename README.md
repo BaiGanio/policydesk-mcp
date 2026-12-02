@@ -36,7 +36,7 @@ flowchart LR
   bus[["Azure Service Bus Basic<br/>queues · emulator locally"]]
   srcDE["Country A (DE) source<br/>blob storage · polling"]
   srcBG["Fake legacy BG system<br/>HTTP + own SQL DB · CDC"]
-  emb["Embedding provider<br/>(open: G5)"]
+  emb["Embeddings<br/>Ollama bge-m3 locally · Azure OpenAI in Azure"]
   mail["Fake mailbox"]
 
   agent -->|"1 · MCP over HTTPS<br/>user token"| gw

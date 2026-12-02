@@ -51,3 +51,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0035](0035-change-detection-polling-de-cdc-bg.md) | Change detection — polling for DE, CDC on a fake legacy database for BG | Accepted |
 | [0036](0036-connectors-as-scheduled-jobs.md) | Connectors as scheduled Container Apps jobs, the rest scales to zero | Accepted |
 | [0037](0037-markdown-heading-chunking.md) | Markdown first, chunk by headings with a size cap | Proposed |
+| [0038](0038-embeddings-ollama-local-azure-openai.md) | Embeddings — Ollama locally, Azure OpenAI in Azure | Proposed |
