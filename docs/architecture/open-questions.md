@@ -38,7 +38,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **B3. Stateless or stateful sessions.** What does the gateway need? What does scaling need? → [ADR-0022](adr/0022-stateless-mcp-server.md)
 **B4. Tool design rules.** Granularity, naming, read vs write tools, output size, error format the model can act on. Write them as a short guideline. → [ADR-0023](adr/0023-task-shaped-mcp-tools.md), [guideline](../guidelines/mcp-tool-design.md)
 **B5. MCP authorization.** How does the MCP spec's OAuth model fit with the gateway and the identity provider? (Check the current MCP authorization spec.) → [ADR-0012](adr/0012-mcp-server-validates-tokens-gateway-too.md)
-**B6. Resources and prompts.** Do we also expose MCP resources (documents) and prompts, or tools only?
+**B6. Resources and prompts.** Do we also expose MCP resources (documents) and prompts, or tools only? → [ADR-0024](adr/0024-full-mcp-feature-coverage.md)
 
 ## C. Backend API (system of record)
 

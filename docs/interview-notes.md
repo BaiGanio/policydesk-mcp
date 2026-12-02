@@ -152,3 +152,14 @@ A: One tool per real user task, not one per API endpoint. Clear `verb_noun` name
 
 **Q: Why not generate tools from OpenAPI?**
 A: Generated CRUD tools are low level. The agent needs more steps, makes more mistakes and gets large outputs. Generation is fine for a quick start; task-shaped tools are better for quality.
+
+## ADR-0024 — All of MCP
+
+**Q: What can an MCP server offer besides tools?**
+A: Resources (data the client can read or attach, with URI templates) and prompts (ready-made instructions the user picks). We expose policy documents as resources, with the same permission check as search, and two prompts: `summarize_claim` and `check_coverage`.
+
+**Q: What are sampling, elicitation and roots?**
+A: They are client features the server can ask for. Sampling: the server asks the client's model to generate text, so the server needs no model of its own; the user should approve it. Elicitation: the server asks the user for input or confirmation mid-call; we use it to confirm writes. Roots: the client tells a local server which folders it may use; not relevant for a remote business server.
+
+**Q: Which MCP features did you not use, and why?**
+A: Resource subscriptions, because they need a long-lived stream and our server is stateless; roots, because we are not a file-system server. Completion and sampling are planned as later extras. Every feature is listed in a feature map with the reason.

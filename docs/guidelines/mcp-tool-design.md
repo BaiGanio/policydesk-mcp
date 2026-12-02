@@ -1,6 +1,6 @@
-# MCP tool design guideline
+# MCP tool, resource and prompt design guideline
 
-Rules for every tool on the PolicyDesk MCP server. Decided in [ADR-0023](../architecture/adr/0023-task-shaped-mcp-tools.md).
+Rules for every tool, resource and prompt on the PolicyDesk MCP server. Decided in [ADR-0023](../architecture/adr/0023-task-shaped-mcp-tools.md) and [ADR-0024](../architecture/adr/0024-full-mcp-feature-coverage.md).
 
 ## 1. One tool = one user task
 
@@ -66,7 +66,20 @@ Claim notes and policy documents are written by people and can contain injected 
 - Return such text inside clearly named fields (`noteText`, `excerpt`), never as part of the tool's own instructions.
 - Details and more rules: E6 (AI-specific risks).
 
-## 8. Tests
+## 8. Resources
 
-- A `tools/list` snapshot test fails when a name, description, schema or annotation changes by accident.
+- URI scheme: `policydesk://<kind>/<keys>`. Example: `policydesk://documents/bg/TRAVEL-TERMS-2026`.
+- Publish a resource template for each kind. `resources/list` returns only what the user may see.
+- Same output rules as tools: small, structured, untrusted text in named fields.
+- A new resource kind needs a permission-matrix row first.
+
+## 9. Prompts
+
+- Name: `verb_noun`, like tools. Example: `summarize_claim`.
+- A prompt tells the model **which tools to call** and **how to answer**. It never contains data or secrets.
+- Arguments have a description with format and example, like tool parameters.
+
+## 10. Tests
+
+- Snapshot tests for `tools/list`, `resources/templates/list` and `prompts/list` fail when a name, description, schema or annotation changes by accident.
 - Each tool has tests for: a happy path, a bad input (fix hint), not found, and no permission.
