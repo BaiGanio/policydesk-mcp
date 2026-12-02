@@ -239,9 +239,11 @@ sequenceDiagram
 
 Later, the agent asks "Does the travel policy in Country B cover lost luggage?". The MCP tool `search_policy_terms` calls the Worker's Search endpoint through the gateway. Search returns only chunks the user's groups may see.
 
-### Open points from these flows
+### Decisions behind these flows
 
-- How the user token becomes a "token for the API": B5, E2.
-- Where roles are checked (gateway only, or also in the API): E3.
-- Whether Connector → Ingestion goes through the broker or in-process: G1, G3.
+- How the user logs in and the MCP server checks the token: [ADR-0012](adr/0012-mcp-server-validates-tokens-gateway-too.md).
+- How the user token becomes a "token for the API": [ADR-0013](adr/0013-on-behalf-of-token-exchange.md) (On-Behalf-Of / token exchange).
+- Where roles are checked: [ADR-0014](adr/0014-roles-checked-in-three-places.md) (gateway, MCP server, API).
+- Write confirmation and idempotency: [ADR-0025](adr/0025-ai-risks-server-enforced-confirmation.md), [ADR-0043](adr/0043-resilience-and-idempotency-keys.md).
+- Connector → Ingestion goes through the `document-events` queue: [ADR-0029](adr/0029-service-bus-basic-queues-only.md), [ADR-0036](adr/0036-connectors-as-scheduled-jobs.md); BG changes come from CDC: [ADR-0035](adr/0035-change-detection-polling-de-cdc-bg.md).
 

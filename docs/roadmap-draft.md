@@ -1,5 +1,7 @@
 # Roadmap — DRAFT
 
+> **Replaced by [plan.md](plan.md).** Kept for history.
+>
 > This is a first rough idea, written **before** the architecture brainstorm. It is input for session 01, **not** a decision. The real plan will be `docs/plan.md`.
 
 **Cost rule:** set a budget alert (e.g. €10). Delete cloud resources after each session: `az group delete -n rg-policydesk --yes`.

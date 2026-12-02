@@ -94,4 +94,5 @@ Progress: see the [ADR index](docs/architecture/adr/README.md) and [open questio
 | [docs/concepts/](docs/concepts/) | Learning notes on each topic |
 | [docs/guidelines/](docs/guidelines/) | Design guidelines (for example MCP tool design) |
 | [docs/interview-notes.md](docs/interview-notes.md) | Short interview questions and answers, one per decision |
-| [docs/roadmap-draft.md](docs/roadmap-draft.md) | First rough idea of phases (will be replaced by the real plan) |
+| [docs/plan.md](docs/plan.md) | **The plan:** phases, tech list, risks, cost plan |
+| [docs/roadmap-draft.md](docs/roadmap-draft.md) | First rough idea of phases (replaced by the plan) |
