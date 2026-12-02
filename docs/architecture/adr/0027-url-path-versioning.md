@@ -1,6 +1,6 @@
 # ADR-0027: API versioning in the URL path
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question C2, [ADR-0010](0010-one-solution-repo-layout.md) (contract rules), [ADR-0016](0016-apim-consumption-zero-cost.md), [ADR-0018](0018-apim-policies-xml-in-repo.md), [ADR-0026](0026-minimal-apis-built-in-openapi.md), question C4
 

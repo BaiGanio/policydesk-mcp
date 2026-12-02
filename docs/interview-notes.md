@@ -187,3 +187,8 @@ A: Major version in the URL path (`/v1`). A new major version only for breaking 
 
 **Q: What is the difference between an APIM version and a revision?**
 A: A version is a separate contract that consumers choose (`/v1`, `/v2`). A revision is a non-breaking change to one version, deployed side by side, tested, and then made current. Consumers do not notice it.
+
+## ADR-0028 — Code-first contracts
+
+**Q: Contract-first or code-first?**
+A: Code-first, but the contract is a committed, reviewed artifact. CI fails if the generated OpenAPI differs from the committed file, and a diff tool blocks breaking changes in an existing version. Events have committed JSON examples with snapshot tests on both sides. With many consuming teams I would go contract-first, and use AsyncAPI for events.
