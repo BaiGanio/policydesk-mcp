@@ -1,6 +1,6 @@
 # ADR-0045: Test-first where it pays off, test-after for wiring
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question I5, [ADR-0044](0044-definition-of-done.md), question I3, `CLAUDE.md` ("Tests prove behavior. Never weaken a test to make it pass.")
 

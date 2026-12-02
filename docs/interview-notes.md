@@ -362,3 +362,8 @@ A: A definition-of-done checklist in every PR: behaviour tests, contracts, permi
 
 **Q: Do you practise TDD?**
 A: Where it pays off: domain rules, mapping, filters, idempotency, validation. There the failing tests come first. Wiring and infrastructure get tests after the code. With an AI agent, the first diff contains only the failing tests; I review that they describe the right behaviour before any code is written. That catches misunderstandings when they are cheapest. Bug fixes always start with a failing test.
+
+## ADR-0046 — Trunk-based development
+
+**Q: What branching model do you use and why?**
+A: Trunk-based: one issue, one short-lived branch, one small PR, squash merge into an always-green `main`. Unfinished work stays unwired or behind a flag that is off by default. GitFlow's long-lived branches slow down feedback and cause merge pain; it fits planned releases, not continuous delivery.
