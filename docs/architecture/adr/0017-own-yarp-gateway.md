@@ -1,6 +1,6 @@
 # ADR-0017: Own YARP gateway, locally and in front of the MCP server
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question D3, [ADR-0002](0002-three-programs-modular-inside.md) (amends: adds a fourth program), [ADR-0010](0010-one-solution-repo-layout.md), [ADR-0012](0012-mcp-server-validates-tokens-gateway-too.md), [ADR-0014](0014-roles-checked-in-three-places.md), [ADR-0016](0016-apim-consumption-zero-cost.md), questions D4, H2
 

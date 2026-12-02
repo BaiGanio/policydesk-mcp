@@ -30,4 +30,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0014](0014-roles-checked-in-three-places.md) | Roles checked in three places, the API decides | Accepted |
 | [0015](0015-secrets-user-secrets-managed-identity.md) | Secrets: user-secrets locally, managed identity in Azure | Accepted |
 | [0016](0016-apim-consumption-zero-cost.md) | APIM Consumption in front of the API only, and the €0 rule | Accepted |
-| [0017](0017-own-yarp-gateway.md) | Own YARP gateway, locally and in front of the MCP server | Proposed |
+| [0017](0017-own-yarp-gateway.md) | Own YARP gateway, locally and in front of the MCP server | Accepted |
+| [0018](0018-apim-policies-xml-in-repo.md) | APIM policies as XML files in the repo | Proposed |

@@ -52,7 +52,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **D1. Cloud gateway.** Azure API Management — which tier (Consumption, Developer, Basic v2, Standard v2)? Which policies do we need, and does the tier support them? Check prices. → [ADR-0016](adr/0016-apim-consumption-zero-cost.md) (Consumption, €0)
 **D2. APIM MCP features.** APIM can expose REST APIs as MCP servers and front existing MCP servers. Use that, or plain HTTP pass-through? (Check current docs and status.) → [ADR-0016](adr/0016-apim-consumption-zero-cost.md) (not in main path; optional on the free AI Gateway preview)
 **D3. Local development.** No gateway locally, a simple reverse proxy (e.g. YARP), or the APIM self-hosted gateway in Docker? → [ADR-0017](adr/0017-own-yarp-gateway.md)
-**D4. Policy as code.** How do we keep APIM policies in Git and deploy them?
+**D4. Policy as code.** How do we keep APIM policies in Git and deploy them? → [ADR-0018](adr/0018-apim-policies-xml-in-repo.md)
 
 ## E. Identity and security
 

@@ -116,3 +116,8 @@ A: A €0 target, free tiers only, a €1 budget alert, and teardown after each 
 
 **Q: Why build your own gateway when you have APIM?**
 A: APIM's free tier cannot front the MCP server (no long-running SSE), and there is no APIM locally. A small YARP gateway does the same checks (JWT, role per route, rate limit, correlation id) locally and in front of the MCP server in Azure, at zero cost. One permission matrix drives both gateways, and one test checks that they agree.
+
+## ADR-0018 — APIM policies as code
+
+**Q: How do you manage API gateway configuration?**
+A: Policies are XML files in Git, deployed by infrastructure code. The portal is read-only. A test checks each operation's role against the permission matrix. After a teardown, a redeploy gives the same gateway. For many teams and environments I would add APIOps (extract and publish between environments).
