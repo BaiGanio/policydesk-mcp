@@ -90,7 +90,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 ## I. Quality
 
-**I1. Observability.** OpenTelemetry → Aspire dashboard locally, Application Insights in Azure? Correlation id strategy?
+**I1. Observability.** OpenTelemetry → Aspire dashboard locally, Application Insights in Azure? Correlation id strategy? → [ADR-0042](adr/0042-opentelemetry-app-insights-capped.md)
 **I2. Resilience.** `Microsoft.Extensions.Http.Resilience` standard handler? Timeouts, retries, circuit breakers — where?
 **I3. Test strategy.** Unit / integration (Testcontainers) / fake external systems (WireMock.Net) / contract tests (OpenAPI diff, MCP `tools/list` snapshot, Pact?) / end-to-end with an MCP client.
 **I4. Definition of done** for a feature.

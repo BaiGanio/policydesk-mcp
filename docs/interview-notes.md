@@ -333,3 +333,11 @@ A: Bicep, run through azd. Everything is in code, including Entra app registrati
 
 **Q: Why not Terraform?**
 A: We are Azure-only, Bicep needs no state file, and it plugs into Aspire and azd. For multi-cloud I would use Terraform with remote state and locking.
+
+## ADR-0042 — Observability
+
+**Q: How do you trace one request across HTTP and a message broker?**
+A: W3C trace context everywhere. HTTP carries `traceparent`; Service Bus messages carry it as a property; the outbox row stores it, so the relay continues the original trace when it sends later. The trace id doubles as the correlation id and is returned in every response.
+
+**Q: How do you keep Application Insights free?**
+A: The first 5 GB per month are free. We cap both Application Insights and the Log Analytics workspace (the effective cap is the lower one, and other resources only respect the workspace cap), sample traces, and keep no personal data in logs.

@@ -1,6 +1,6 @@
 # ADR-0041: Infrastructure as code with Bicep and azd
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question H3, [ADR-0005](0005-local-orchestration-aspire-after-spike.md), [ADR-0011](0011-keycloak-local-entra-id-azure.md), [ADR-0016](0016-apim-consumption-zero-cost.md), [ADR-0018](0018-apim-policies-xml-in-repo.md), [ADR-0019](0019-azure-container-apps-consumption.md), [ADR-0036](0036-connectors-as-scheduled-jobs.md), [ADR-0040](0040-embeddings-large-and-owner-dev-on-azure.md)
 
