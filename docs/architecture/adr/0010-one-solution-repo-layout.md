@@ -1,6 +1,6 @@
 # ADR-0010: One solution, repo layout
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question A3, [ADR-0002](0002-three-programs-modular-inside.md), [ADR-0004](0004-dotnet-11.md), [ADR-0005](0005-local-orchestration-aspire-after-spike.md), [ADR-0008](0008-vertical-slices-per-module.md), questions C4, I3, H3
 

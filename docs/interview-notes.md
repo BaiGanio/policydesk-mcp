@@ -60,3 +60,8 @@ We use 3 across programs and project references only inside one program. Changes
 
 **Q: What breaks if you share a DTO library between services?**
 A: Deploy independence. One renamed field means every consumer must rebuild and redeploy at the same time. Without contract tests, the break shows up at runtime.
+
+## ADR-0011 — Keycloak locally, Entra ID in Azure
+
+**Q: Why two identity providers? Isn't that extra work?**
+A: Keycloak in a container gives visitors users and roles with zero setup, and it works offline. Entra ID in Azure teaches managed identities and On-Behalf-Of. The code depends on OIDC standards (authority, audience, JWT), not on a vendor. Roles are mapped in one place, and token exchange sits behind one interface. The cost is two small implementations and keeping role names in sync, which a test checks.
