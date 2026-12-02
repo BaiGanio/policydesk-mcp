@@ -34,8 +34,8 @@ flowchart LR
   dbApi[("SQL Server<br/>API database")]
   dbWrk[("SQL Server<br/>Worker database + vectors")]
   bus[["Azure Service Bus Basic<br/>queues · emulator locally"]]
-  srcDE["Country A source<br/>blob storage"]
-  srcBG["Country B source<br/>legacy HTTP service"]
+  srcDE["Country A (DE) source<br/>blob storage · polling"]
+  srcBG["Fake legacy BG system<br/>HTTP + own SQL DB · CDC"]
   emb["Embedding provider<br/>(open: G5)"]
   mail["Fake mailbox"]
 
@@ -50,7 +50,7 @@ flowchart LR
   bus --> wrk
   wrk --> dbWrk
   wrk -->|"pull changes"| srcDE
-  wrk -->|"pull changes"| srcBG
+  wrk -->|"CDC changes + content"| srcBG
   wrk --> emb
   wrk --> mail
   agent -.->|"login (PKCE)"| idp

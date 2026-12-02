@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-02
-- **Amended by:** [ADR-0017](0017-own-yarp-gateway.md) (adds `src/PolicyDesk.Gateway/`)
+- **Amended by:** [ADR-0017](0017-own-yarp-gateway.md) (adds `src/PolicyDesk.Gateway/`), [ADR-0035](0035-change-detection-polling-de-cdc-bg.md) (adds `fakes/` for simulated external systems)
 - **Related:** open question A3, [ADR-0002](0002-three-programs-modular-inside.md), [ADR-0004](0004-dotnet-11.md), [ADR-0005](0005-local-orchestration-aspire-after-spike.md), [ADR-0008](0008-vertical-slices-per-module.md), questions C4, I3, H3
 
 ## Context

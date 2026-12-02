@@ -48,3 +48,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0032](0032-inbox-idempotency-retries-dlq.md) | Idempotent consumers with an inbox, retries, ordering and DLQ replay | Accepted |
 | [0033](0033-first-events-fat-enough.md) | First events, "fat enough" payloads | Accepted |
 | [0034](0034-connector-adapters-common-document-model.md) | Connector adapters per country, one common document model | Proposed |
+| [0035](0035-change-detection-polling-de-cdc-bg.md) | Change detection — polling for DE, CDC on a fake legacy database for BG | Proposed |

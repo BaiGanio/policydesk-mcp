@@ -283,3 +283,11 @@ A: One interface, one adapter per source, and one common model. Each adapter is 
 
 **Q: Why not one config-driven connector?**
 A: It only works while sources look alike. Blob storage and a legacy service do not. The mapping config slowly turns into a programming language without tests or a debugger.
+
+## ADR-0035 — Change detection and CDC
+
+**Q: How do you detect changes in a source system?**
+A: It depends on what the source offers. For blob storage we poll and compare ETags with a checkpoint. For the legacy system, whose API has no change feed, we read its database with CDC: SQL Server records changes in change tables, and we read net changes between two log positions (LSNs). The last LSN is our checkpoint. Push events (for example Event Grid) are a third option when the platform supports them.
+
+**Q: What can go wrong with CDC?**
+A: Retention. CDC cleans up old changes. If the connector was down longer than the retention window, its checkpoint LSN no longer exists. We detect that and do a full resync. Also: CDC needs the SQL Server Agent (on-premises/containers), adds a few seconds of delay, and needs read access granted by the system's owner.
