@@ -44,4 +44,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0028](0028-code-first-committed-contracts.md) | Code-first contracts, committed and checked in CI | Accepted |
 | [0029](0029-service-bus-basic-queues-only.md) | Azure Service Bus Basic, queues only | Accepted |
 | [0030](0030-raw-azure-service-bus-sdk.md) | Raw Azure Service Bus SDK, no messaging framework | Accepted |
-| [0031](0031-polling-outbox-relay.md) | Outbox with a polling relay in the API | Proposed |
+| [0031](0031-polling-outbox-relay.md) | Outbox with a polling relay in the API | Accepted |
+| [0032](0032-inbox-idempotency-retries-dlq.md) | Idempotent consumers with an inbox, retries, ordering and DLQ replay | Proposed |

@@ -219,3 +219,14 @@ A: The relay reads with `UPDLOCK, READPAST` in a short transaction. Each instanc
 
 **Q: Polling or CDC for the relay?**
 A: Polling: simple and testable, about one second of delay. CDC avoids polling but adds setup and delay. CDC fits better for reading changes from a legacy database you do not own.
+
+## ADR-0032 — Idempotent consumers
+
+**Q: How do you get "exactly once" with a message broker?**
+A: You do not; you get at-least-once delivery plus an idempotent consumer, which gives "effectively once". We keep an inbox table of processed message ids. For data changes, the inbox row and the change share one transaction. For external side effects like email, we pass the message id as an idempotency key, so a retry after a crash does not send twice.
+
+**Q: How do you handle message order without sessions?**
+A: Handlers do not rely on order. Events carry a time and a version, and a handler ignores an event older than the state it already has.
+
+**Q: What happens to a message that keeps failing?**
+A: After five deliveries the broker moves it to the dead-letter queue. An operator CLI lists, inspects and replays dead-lettered messages after a fix. Replay keeps the same message id, so the inbox still protects against duplicates.

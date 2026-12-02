@@ -1,6 +1,6 @@
 # ADR-0031: Outbox with a polling relay in the API
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question F3, [ADR-0002](0002-three-programs-modular-inside.md), [ADR-0009](0009-light-cqrs-plain-handlers-ef-core.md), [ADR-0029](0029-service-bus-basic-queues-only.md), [ADR-0030](0030-raw-azure-service-bus-sdk.md), questions F4, G2
 
