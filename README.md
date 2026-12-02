@@ -36,7 +36,7 @@ flowchart LR
   bus[["Azure Service Bus Basic<br/>queues · emulator locally"]]
   srcDE["Country A (DE) source<br/>blob storage · polling"]
   srcBG["Fake legacy BG system<br/>HTTP + own SQL DB · CDC"]
-  emb["Embeddings<br/>Ollama bge-m3 locally · Azure OpenAI in Azure"]
+  emb["Embeddings<br/>Azure OpenAI 3-large · Ollama bge-m3 for visitors"]
   mail["Fake mailbox"]
 
   agent -->|"1 · MCP over HTTPS<br/>user token"| gw
@@ -68,6 +68,8 @@ flowchart LR
 | **PolicyDesk.Worker** | Sends fake emails on claim events. Pulls documents from two countries, chunks, embeds, and serves search. | [ADR-0002](docs/architecture/adr/0002-three-programs-modular-inside.md) |
 | **SQL Server** | Data and vectors. One server, one database per program. Local container, Azure SQL free offer in the cloud. | [ADR-0006](docs/architecture/adr/0006-sql-server-everywhere.md) |
 | **Identity provider** | Logs users in. Keycloak locally, Entra ID in Azure. | [ADR-0011](docs/architecture/adr/0011-keycloak-local-entra-id-azure.md) |
+
+**Embedding modes (local):** set `Embeddings__Provider` to `AzureOpenAI` (same model as Azure, needs `az login`), `Ollama` (free, offline, visitor default) or `Fake` (tests). See [ADR-0040](docs/architecture/adr/0040-embeddings-large-and-owner-dev-on-azure.md).
 
 **Where it runs:** locally with Aspire ([ADR-0005](docs/architecture/adr/0005-local-orchestration-aspire-after-spike.md)); in Azure on Container Apps, at €0 ([ADR-0019](docs/architecture/adr/0019-azure-container-apps-consumption.md)).
 More detail: [docs/architecture/overview.md](docs/architecture/overview.md).

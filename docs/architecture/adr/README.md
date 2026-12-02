@@ -52,4 +52,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0036](0036-connectors-as-scheduled-jobs.md) | Connectors as scheduled Container Apps jobs, the rest scales to zero | Accepted |
 | [0037](0037-markdown-heading-chunking.md) | Markdown first, chunk by headings with a size cap | Accepted |
 | [0038](0038-embeddings-ollama-local-azure-openai.md) | Embeddings — Ollama locally, Azure OpenAI in Azure | Accepted |
-| [0039](0039-document-groups-filter-in-sql.md) | Document access: groups copied to the index, filtered in SQL | Proposed |
+| [0039](0039-document-groups-filter-in-sql.md) | Document access: groups copied to the index, filtered in SQL | Accepted |
+| [0040](0040-embeddings-large-and-owner-dev-on-azure.md) | Embeddings: text-embedding-3-large in Azure, owner dev uses Azure too | Proposed |

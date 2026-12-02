@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-02
+- **Amended by:** [ADR-0040](0040-embeddings-large-and-owner-dev-on-azure.md) (Azure uses `text-embedding-3-large`; owner dev may use Azure OpenAI)
 - **Related:** open question G5, [ADR-0006](0006-sql-server-everywhere.md), [ADR-0015](0015-secrets-user-secrets-managed-identity.md), [ADR-0016](0016-apim-consumption-zero-cost.md) (€0 rule), [ADR-0020](0020-network-identity-is-the-perimeter.md), [ADR-0037](0037-markdown-heading-chunking.md)
 
 ## Context

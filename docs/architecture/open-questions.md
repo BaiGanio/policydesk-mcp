@@ -77,7 +77,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **G2. Change detection.** Polling with "changed since" (ETL), events from the source, or CDC? Which for which source? Idea from F3: make Country B's legacy system a small fake database and read it with CDC. → [ADR-0035](adr/0035-change-detection-polling-de-cdc-bg.md)
 **G3. Hosting of connectors and pipeline.** Background services in a worker, Azure Functions, or Container Apps jobs? → [ADR-0036](adr/0036-connectors-as-scheduled-jobs.md)
 **G4. Parsing and chunking.** Markdown only first, PDF later? Chunk size and overlap? → [ADR-0037](adr/0037-markdown-heading-chunking.md)
-**G5. Embeddings and index.** Ollama locally / Azure OpenAI in cloud? pgvector or Azure AI Search? → Index store: SQL Server vectors, [ADR-0006](adr/0006-sql-server-everywhere.md). Embedding provider: [ADR-0038](adr/0038-embeddings-ollama-local-azure-openai.md).
+**G5. Embeddings and index.** Ollama locally / Azure OpenAI in cloud? pgvector or Azure AI Search? → Index store: SQL Server vectors, [ADR-0006](adr/0006-sql-server-everywhere.md). Embedding provider: [ADR-0038](adr/0038-embeddings-ollama-local-azure-openai.md), amended by [ADR-0040](adr/0040-embeddings-large-and-owner-dev-on-azure.md).
 **G6. Access rights.** How do document permissions travel to the index and get applied at query time? → [ADR-0039](adr/0039-document-groups-filter-in-sql.md)
 
 ## H. Hosting, infra, delivery

@@ -1,6 +1,6 @@
 # ADR-0039: Document access — groups copied to the index, filtered in SQL
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question G6, [ADR-0006](0006-sql-server-everywhere.md) (exact search), [ADR-0011](0011-keycloak-local-entra-id-azure.md), [ADR-0013](0013-on-behalf-of-token-exchange.md), [ADR-0014](0014-roles-checked-in-three-places.md), [ADR-0024](0024-full-mcp-feature-coverage.md), [ADR-0034](0034-connector-adapters-common-document-model.md), [ADR-0036](0036-connectors-as-scheduled-jobs.md)
 

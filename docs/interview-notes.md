@@ -320,3 +320,8 @@ A: If a user is in too many groups, Entra leaves the groups out of the token and
 
 **Q: Why filter before ranking?**
 A: With an approximate vector index you get the top N first and then filter; if most are forbidden, the user gets few or no results. With exact search and a SQL filter in the same query, ranking only sees allowed chunks.
+
+## ADR-0040 — Same embedding model locally
+
+**Q: Can you run the Azure embedding model locally?**
+A: No, it is cloud-only. For the owner's machine, local code calls Azure OpenAI with the developer's own Entra login, so search behaves exactly like the cloud. Visitors use a free local model (Ollama), and tests use a fake. All three sit behind one interface and one vector size (1024).
