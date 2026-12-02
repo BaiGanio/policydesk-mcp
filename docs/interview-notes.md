@@ -230,3 +230,48 @@ A: Handlers do not rely on order. Events carry a time and a version, and a handl
 
 **Q: What happens to a message that keeps failing?**
 A: After five deliveries the broker moves it to the dead-letter queue. An operator CLI lists, inspects and replays dead-lettered messages after a fix. Replay keeps the same message id, so the inbox still protects against duplicates.
+
+## ADR-0033 — What goes inside an event (in depth)
+
+**Q: Thin events or fat events? Explain the trade-off.**
+
+There are two main styles:
+- **Event notification (thin):** "Claim CLM-2026-000123 got a note." Ids only. Consumers call the producer for details.
+- **Event-carried state transfer (fat):** the event carries the data consumers need, so they never call back.
+
+| Concern | Thin (notification) | Fat (state transfer) |
+|---|---|---|
+| **Runtime coupling** | High. The consumer needs the producer to be up. Producer down → consumer stalls or retries. | Low. The consumer works alone. |
+| **Temporal coupling** | Consumer must call soon, while the data still exists. | None. The event is self-contained. |
+| **Data freshness** | Consumer reads the latest state. | Consumer sees the state *at the time of the event*. Can be stale. |
+| **Load on the producer** | Every event causes a callback. Many consumers → many calls ("thundering herd" after a backlog). | No callbacks. |
+| **Security** | Consumer needs credentials and permission to call the producer. Data stays behind the API's access checks. | No extra credentials. But anyone who can read the queue (or the DLQ) sees the data. |
+| **Personal data / privacy** | Little or none in messages. Easy to "forget" a person. | Personal data is copied into messages, DLQs, logs and consumer stores. Harder to delete everywhere. |
+| **Contract size** | Small and stable. | Every field is a contract. More fields → more versioning work. |
+| **Ordering problems** | Less critical: the consumer fetches the current state anyway. | Critical: an old event can overwrite newer data. Needs versions. |
+| **Message size** | Tiny. | Can grow. Brokers have size limits (use a reference for large data). |
+
+**What we chose and why:** "fat enough". The event carries only the fields known consumers need. Our Notifier must work when the API is down, and we do not want a Worker → API auth path. We limit the downsides:
+- no note text and minimal, fake personal data
+- masking in the DLQ tool
+- a 7-day message time-to-live
+- versions in every event, so old events are ignored
+- a reference instead of large content (the "claim check" pattern, for documents)
+
+**When would you choose thin?**
+- When data is sensitive and must stay behind the producer's access checks.
+- When consumers always need the very latest state.
+- When there are many unknown consumers that each need different data.
+
+**When fat?**
+- When consumers must keep working while the producer is down.
+- When there are many consumers (no callback storm).
+- When the consumer builds its own local copy (a read model).
+
+**Hybrid patterns:**
+- *Fat enough:* only the fields known consumers need.
+- *Claim check:* the event carries a pointer to a large payload in storage.
+- *Thin event + public read model:* consumers read from a cache or replica, not the producer's main API.
+
+**Q: What is the "claim check" pattern?**
+A: Large data is stored somewhere (blob storage, a table), and the message carries only a reference to it. The consumer fetches the data with the reference. It keeps messages small and below broker limits. We use it for document content.

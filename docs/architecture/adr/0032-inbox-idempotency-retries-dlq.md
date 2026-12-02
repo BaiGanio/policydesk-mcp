@@ -1,6 +1,6 @@
 # ADR-0032: Idempotent consumers with an inbox, retries, ordering and DLQ replay
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question F4, [ADR-0025](0025-ai-risks-server-enforced-confirmation.md), [ADR-0029](0029-service-bus-basic-queues-only.md), [ADR-0030](0030-raw-azure-service-bus-sdk.md), [ADR-0031](0031-polling-outbox-relay.md), QA-4
 

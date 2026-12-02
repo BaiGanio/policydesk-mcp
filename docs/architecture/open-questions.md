@@ -69,7 +69,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **F2. Library.** Raw Azure SDK, Wolverine, MassTransit (check license — v9 is commercial), or Rebus? → [ADR-0030](adr/0030-raw-azure-service-bus-sdk.md)
 **F3. Outbox.** Hand-rolled outbox table, or the library's outbox? → [ADR-0031](adr/0031-polling-outbox-relay.md)
 **F4. Idempotency, retries, DLQ, ordering.** Which rules and patterns? How do we replay DLQ messages? → [ADR-0032](adr/0032-inbox-idempotency-retries-dlq.md)
-**F5. Which events?** First candidates: `ClaimStatusChanged`, `ClaimNoteAdded`, `DocumentChanged`.
+**F5. Which events?** First candidates: `ClaimStatusChanged`, `ClaimNoteAdded`, `DocumentChanged`. → [ADR-0033](adr/0033-first-events-fat-enough.md)
 
 ## G. Connectors and ingestion
 
