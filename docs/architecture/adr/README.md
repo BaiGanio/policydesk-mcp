@@ -59,4 +59,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0043](0043-resilience-and-idempotency-keys.md) | Resilience: standard handler, idempotency keys on writes | Accepted |
 | [0044](0044-definition-of-done.md) | Definition of done as a full checklist in every PR | Accepted |
 | [0045](0045-test-first-where-it-pays-off.md) | Test-first where it pays off, test-after for wiring | Accepted |
-| [0046](0046-trunk-based-short-branches.md) | Trunk-based development with short branches and squash merge | Proposed |
+| [0046](0046-trunk-based-short-branches.md) | Trunk-based development with short branches and squash merge | Accepted |
+| [0047](0047-conventional-commits.md) | Conventional Commits | Proposed |

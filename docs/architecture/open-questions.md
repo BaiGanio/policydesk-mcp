@@ -103,7 +103,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 ## J. Working style
 
 **J1. Branching and PRs.** Trunk-based with short branches? PR template? → [ADR-0046](adr/0046-trunk-based-short-branches.md)
-**J2. Commit style.** Conventional commits?
+**J2. Commit style.** Conventional commits? → [ADR-0047](adr/0047-conventional-commits.md)
 **J3. Agent rules.** What goes into `CLAUDE.md` for the implementation phases (build/test commands, do-not-touch areas)?
 **J4. Issues and tracking.** Every branch starts from a GitHub issue? Branch naming (e.g. `feat/12-claim-note-tool`)? Labels, milestones per phase, a project board?
 **J5. Versions, tags, releases.** SemVer tags (`v0.1.0`) per milestone? GitHub Releases with a changelog? Tag per program or one tag for the repo?

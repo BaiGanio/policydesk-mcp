@@ -367,3 +367,8 @@ A: Where it pays off: domain rules, mapping, filters, idempotency, validation. T
 
 **Q: What branching model do you use and why?**
 A: Trunk-based: one issue, one short-lived branch, one small PR, squash merge into an always-green `main`. Unfinished work stays unwired or behind a flag that is off by default. GitFlow's long-lived branches slow down feedback and cause merge pain; it fits planned releases, not continuous delivery.
+
+## ADR-0047 — Conventional Commits
+
+**Q: How do you write commit messages?**
+A: Conventional Commits: `type(scope): summary`, with `!` and a `BREAKING CHANGE:` line for breaking changes, and `Closes #N` to link the issue. With squash merge the PR title becomes the commit, so CI validates the PR title. The history then feeds an automatic changelog.

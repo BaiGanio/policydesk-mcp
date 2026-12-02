@@ -43,7 +43,7 @@ This is a personal project, related to no one. Keep it neutral: **never** name a
 
 After **every** file or code change, end your reply with a ready-to-use commit message for that change, in a code block.
 - The owner commits. You do not commit unless the owner asks.
-- Format: `type: short summary` (for example `docs: add context diagram`), then a blank line and a short body with the "why" if it helps.
+- Format: Conventional Commits, `type(scope): short summary` (for example `docs(adr): add context diagram`), then a blank line and a short body with the "why" if it helps. See ADR-0047.
 - One message covers all changes not yet committed.
 
 ## Owner's way of working (for later phases)

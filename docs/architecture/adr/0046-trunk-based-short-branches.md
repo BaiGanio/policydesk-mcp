@@ -1,6 +1,6 @@
 # ADR-0046: Trunk-based development with short branches and squash merge
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question J1, [ADR-0044](0044-definition-of-done.md), questions I3, J2, J4, J5, H4
 
