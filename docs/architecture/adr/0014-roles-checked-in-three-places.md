@@ -1,6 +1,6 @@
 # ADR-0014: Roles checked in three places, the API decides
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question E3, [ADR-0012](0012-mcp-server-validates-tokens-gateway-too.md), [ADR-0013](0013-on-behalf-of-token-exchange.md), questions D1, G6, I3
 

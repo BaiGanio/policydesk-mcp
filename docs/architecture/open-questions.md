@@ -59,7 +59,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **E1. Identity provider.** Entra ID only, Keycloak only, or Keycloak locally + Entra ID in Azure? → [ADR-0011](adr/0011-keycloak-local-entra-id-azure.md)
 **E2. User delegation.** On-Behalf-Of flow from MCP server to API, or token pass-through, or app-only (client credentials) + user claim? Trade-offs? → [ADR-0013](adr/0013-on-behalf-of-token-exchange.md)
 **E3. Roles and scopes.** `Claims.Read`, `Claims.Write` … where are they checked: gateway, MCP server, API, or all? → [ADR-0014](adr/0014-roles-checked-in-three-places.md)
-**E4. Secrets.** Managed identity + Key Vault in Azure. Locally: user-secrets, `.env`, or emulators?
+**E4. Secrets.** Managed identity + Key Vault in Azure. Locally: user-secrets, `.env`, or emulators? → [ADR-0015](adr/0015-secrets-user-secrets-managed-identity.md)
 **E5. Network.** How far do we go: public endpoints with auth only, or private endpoints / VNet? (Cost!)
 **E6. AI-specific risks.** Prompt injection through tool output, data minimization, audit log, human approval for write tools.
 

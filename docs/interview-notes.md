@@ -98,3 +98,8 @@ A: In three places. The gateway stops bad calls early. The MCP server returns `i
 
 **Q: What is the difference between a scope and a role?**
 A: A scope is what the client app may do for the user; the user consents to it. A role is what the user may do; an admin assigns it. A call needs both.
+
+## ADR-0015 — Secrets
+
+**Q: How do you handle secrets?**
+A: The best secret is the one you do not have. In Azure, every program uses a managed identity for SQL, the broker, storage and token exchange, so there are no passwords. Key Vault holds only what cannot use a managed identity. Locally, Aspire generates passwords into .NET user-secrets, outside the repo. CI scans for secrets, and GitHub push protection blocks known patterns.

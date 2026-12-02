@@ -27,4 +27,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0011](0011-keycloak-local-entra-id-azure.md) | Keycloak locally, Entra ID in Azure | Accepted |
 | [0012](0012-mcp-server-validates-tokens-gateway-too.md) | MCP server validates tokens, the gateway checks them too | Accepted |
 | [0013](0013-on-behalf-of-token-exchange.md) | On-Behalf-Of / token exchange from MCP server to API | Accepted |
-| [0014](0014-roles-checked-in-three-places.md) | Roles checked in three places, the API decides | Proposed |
+| [0014](0014-roles-checked-in-three-places.md) | Roles checked in three places, the API decides | Accepted |
+| [0015](0015-secrets-user-secrets-managed-identity.md) | Secrets: user-secrets locally, managed identity in Azure | Proposed |
