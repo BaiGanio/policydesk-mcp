@@ -95,10 +95,6 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **I4. Definition of done** for a feature.
 **I5. Test-first (TDD) or test-after?** Strict TDD everywhere, or TDD for domain logic and test-after for wiring and infrastructure?
 
-## K. User interface
-
-**K1. Do we build our own UI?** Or only use existing tools for the demo (an MCP client, MCP Inspector, the Aspire dashboard, a fake mailbox web page)? If we build one: what for, and when?
-
 ## J. Working style
 
 **J1. Branching and PRs.** Trunk-based with short branches? PR template?
@@ -106,3 +102,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **J3. Agent rules.** What goes into `CLAUDE.md` for the implementation phases (build/test commands, do-not-touch areas)?
 **J4. Issues and tracking.** Every branch starts from a GitHub issue? Branch naming (e.g. `feat/12-claim-note-tool`)? Labels, milestones per phase, a project board?
 **J5. Versions, tags, releases.** SemVer tags (`v0.1.0`) per milestone? GitHub Releases with a changelog? Tag per program or one tag for the repo?
+
+## K. User interface
+
+**K1. Do we build our own UI?** Or only use existing tools for the demo (an MCP client, MCP Inspector, the Aspire dashboard, a fake mailbox web page)? If we build one: what for, and when? → [ADR-0007](adr/0007-no-own-ui-for-now.md) (not now; decide again after the first end-to-end demo)

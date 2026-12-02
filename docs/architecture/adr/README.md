@@ -20,3 +20,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0004](0004-dotnet-11.md) | Use .NET 11 | Accepted |
 | [0005](0005-local-orchestration-aspire-after-spike.md) | Local orchestration with Aspire, after a spike | Proposed |
 | [0006](0006-sql-server-everywhere.md) | SQL Server everywhere (local and Azure) | Accepted |
+| [0007](0007-no-own-ui-for-now.md) | No own UI for now | Accepted |
