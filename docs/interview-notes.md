@@ -395,3 +395,8 @@ A: Deploy by hand before a session; teardown by hand after, plus a nightly teard
 
 **Q: How do you keep an AI coding agent in line?**
 A: A short root `CLAUDE.md` with the commands, the workflow (issue → branch → failing tests → code → definition-of-done), what it may never do without approval (commit, push, deploy, change accepted decisions or contracts), and the standing rules (no secrets, fake data only, €0 cloud). Details live in ADRs and guidelines it links to. I review every diff.
+
+## ADR-0052 — Test budget
+
+**Q: How do you balance tests and delivery speed?**
+A: A test budget: 3–5 tests per task that prove the main behaviour and the main security rule. Everything else goes into a carry-forward issue per milestone, so it is visible and planned, not forgotten. Cross-cutting automatic checks (contract diff, permission matrix, architecture tests, secret scan) are written once and protect every task.

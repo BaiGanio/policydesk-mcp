@@ -4,7 +4,7 @@ A feature is **done** only when every item that applies is ticked. Decided in [A
 
 ## Checklist
 
-- [ ] **Behaviour** — tests prove the "what" of the issue. Each new endpoint, tool or resource has tests for: happy path, bad input, not found, no permission.
+- [ ] **Behaviour** — **3 to 5 tests** prove the main "what" of the issue (usually: happy path, most likely failure, main security rule). Other tests go to the milestone's **carry-forward issue** ([ADR-0052](../architecture/adr/0052-test-budget-and-carry-forward.md)).
 - [ ] **Contracts** — OpenAPI, event JSON and MCP list snapshots are updated and committed. No breaking change in an existing version without a new version ([ADR-0028](../architecture/adr/0028-code-first-committed-contracts.md), [ADR-0027](../architecture/adr/0027-url-path-versioning.md)).
 - [ ] **Permissions** — the permission matrix is updated for any new route, tool or resource. The matrix test passes ([ADR-0014](../architecture/adr/0014-roles-checked-in-three-places.md)).
 - [ ] **Security**

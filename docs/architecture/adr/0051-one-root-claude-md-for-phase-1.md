@@ -1,6 +1,6 @@
 # ADR-0051: One root CLAUDE.md for the implementation phases
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question J3, [ADR-0044](0044-definition-of-done.md), [ADR-0045](0045-test-first-where-it-pays-off.md), [ADR-0046](0046-trunk-based-short-branches.md), [ADR-0047](0047-conventional-commits.md), [ADR-0016](0016-apim-consumption-zero-cost.md)
 

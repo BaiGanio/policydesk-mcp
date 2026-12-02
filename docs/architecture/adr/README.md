@@ -64,4 +64,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0048](0048-github-issues-milestones-board.md) | GitHub Issues, milestones per phase, one project board | Accepted |
 | [0049](0049-one-semver-for-the-repo.md) | One SemVer version for the whole repo, releases per milestone | Accepted |
 | [0050](0050-github-actions-ci-manual-deploy.md) | GitHub Actions CI, manual deploy with nightly teardown, public repo | Accepted |
-| [0051](0051-one-root-claude-md-for-phase-1.md) | One root CLAUDE.md for the implementation phases | Proposed |
+| [0051](0051-one-root-claude-md-for-phase-1.md) | One root CLAUDE.md for the implementation phases | Accepted |
+| [0052](0052-test-budget-and-carry-forward.md) | Test budget: 3–5 tests per task, the rest in a carry-forward issue | Proposed |

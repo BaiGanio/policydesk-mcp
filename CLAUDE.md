@@ -52,6 +52,7 @@ After **every** file or code change, end your reply with a ready-to-use commit m
 - The owner reviews every diff.
 - Tests prove behavior. Never weaken a test to make it pass.
 - Test-first items (ADR-0045): first a diff with only the failing tests, for the owner to review; then the code. Bug fixes start with a failing test.
+- **Test budget (ADR-0052): 3–5 obvious tests per task.** Put every other test idea in the milestone's carry-forward issue. Do not choke the work with tests.
 - No secrets in the repo. Ever.
 - Commit or push only when the owner asks.
 

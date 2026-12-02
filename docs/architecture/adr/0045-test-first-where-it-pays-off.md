@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-02
+- **Amended by:** [ADR-0052](0052-test-budget-and-carry-forward.md) (3–5 tests per task, the rest in a carry-forward issue)
 - **Related:** open question I5, [ADR-0044](0044-definition-of-done.md), question I3, `CLAUDE.md` ("Tests prove behavior. Never weaken a test to make it pass.")
 
 ## Context

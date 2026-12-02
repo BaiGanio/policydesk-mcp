@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-02
+- **Amended by:** [ADR-0052](0052-test-budget-and-carry-forward.md) (3–5 tests per task, the rest in a carry-forward issue)
 - **Related:** open question I4, questions I3, J1; ADRs 0014, 0015, 0016, 0025, 0027, 0028, 0042, 0043
 
 ## Context

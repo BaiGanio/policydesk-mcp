@@ -82,4 +82,4 @@ Claim notes and policy documents are written by people and can contain injected 
 ## 10. Tests
 
 - Snapshot tests for `tools/list`, `resources/templates/list` and `prompts/list` fail when a name, description, schema or annotation changes by accident.
-- Each tool has tests for: a happy path, a bad input (fix hint), not found, and no permission.
+- Each tool gets **3–5 tests** (usually: happy path, bad input with fix hint, no permission). Other cases go to the carry-forward issue ([ADR-0052](../architecture/adr/0052-test-budget-and-carry-forward.md)).
