@@ -1,6 +1,6 @@
 # ADR-0044: Definition of done as a full checklist in every PR
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question I4, questions I3, J1; ADRs 0014, 0015, 0016, 0025, 0027, 0028, 0042, 0043
 

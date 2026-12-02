@@ -357,3 +357,8 @@ A: Idempotency keys protect the HTTP write; the outbox makes the event part of t
 
 **Q: How do you make sure architecture rules are followed in daily work?**
 A: A definition-of-done checklist in every PR: behaviour tests, contracts, permission matrix, security (secrets, personal data, idempotency, confirmation), observability, docs, cost and demo. Items that do not apply are marked "n/a" with a reason. Automated checks (contract diff, matrix test, secret scan) back the most important items.
+
+## ADR-0045 — TDD with an AI agent
+
+**Q: Do you practise TDD?**
+A: Where it pays off: domain rules, mapping, filters, idempotency, validation. There the failing tests come first. Wiring and infrastructure get tests after the code. With an AI agent, the first diff contains only the failing tests; I review that they describe the right behaviour before any code is written. That catches misunderstandings when they are cheapest. Bug fixes always start with a failing test.

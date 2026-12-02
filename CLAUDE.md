@@ -51,6 +51,7 @@ After **every** file or code change, end your reply with a ready-to-use commit m
 - Spec and plan first. Then small steps, small diffs, small PRs.
 - The owner reviews every diff.
 - Tests prove behavior. Never weaken a test to make it pass.
+- Test-first items (ADR-0045): first a diff with only the failing tests, for the owner to review; then the code. Bug fixes start with a failing test.
 - No secrets in the repo. Ever.
 - Commit or push only when the owner asks.
 
