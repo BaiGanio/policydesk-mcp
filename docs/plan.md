@@ -22,8 +22,9 @@ Why:
 flowchart LR
   S["Spikes S1, S2<br/>~1 day"] --> P1["v0.1 Walking skeleton<br/>one read tool, all layers<br/>local + Azure"]
   P1 --> P2["v0.2 Read path<br/>all read tools, contracts,<br/>matrix + arch tests"]
-  P2 --> P3["v0.3 Writes + events<br/>add_claim_note, outbox,<br/>Service Bus, Notifier, DLQ"]
-  P3 --> P4["v0.4 Documents + RAG<br/>connectors, CDC, chunking,<br/>embeddings, search, resources"]
+  P2 --> PD["v0.3 Desk app<br/>Angular on GitHub Pages,<br/>policies + claims screens"]
+  PD --> P3["v0.4 Writes + events<br/>add_claim_note, outbox,<br/>Service Bus, Notifier, DLQ"]
+  P3 --> P4["v0.5 Documents + RAG<br/>connectors, CDC, chunking,<br/>embeddings, search, resources"]
   P4 --> P5["v1.0 Polish<br/>API v2 + revision, E2E,<br/>visitor demo"]
 
   subgraph each["Every phase"]
@@ -38,9 +39,10 @@ Rough times are for part-time work and are guesses, not promises.
 | Spikes | — | ~1 day | Facts for ADR-0004, 0005, 0006, 0012, 0013, 0022, 0041 |
 | 1. Walking skeleton | v0.1.0 | 1.5–2 weeks | An agent asks for a claim status; it works locally and in Azure; 401/403/429 at the gateway; one trace. |
 | 2. Read path | v0.2.0 | ~1 week | All read tools; contract and permission checks block bad changes. |
-| 3. Writes + events | v0.3.0 | ~1–1.5 weeks | An agent adds a note with a human "yes"; the customer gets exactly one email, even with duplicates. |
-| 4. Documents + RAG | v0.4.0 | ~1.5–2 weeks | "Does travel cover lost luggage in Country B?" answered with a section reference, only for allowed users. |
-| 5. Polish | v1.0.0 | ~0.5–1 week | A visitor runs the demo in under 5 minutes; API v1 and v2 side by side. |
+| 3. Desk app | v0.3.0 | ~1–1.5 weeks | A clerk logs in on GitHub Pages and browses policies and claims through the same API and permissions as the agent. |
+| 4. Writes + events | v0.4.0 | ~1–1.5 weeks | An agent adds a note with a human "yes" (a clerk with a button); the customer gets exactly one email, even with duplicates. |
+| 5. Documents + RAG | v0.5.0 | ~1.5–2 weeks | "Does travel cover lost luggage in Country B?" answered with a section reference, only for allowed users. |
+| 6. Polish | v1.0.0 | ~0.5–1 week | A visitor runs the demo in under 5 minutes; API v1 and v2 side by side. |
 
 ---
 
@@ -96,7 +98,23 @@ Each spike is an issue with the Spike template (ADR-0048). Spike code is thrown 
 - [ ] A route without a matrix entry fails CI.
 - [ ] A module referencing another module's internals fails CI.
 
-### Phase 3 — Writes and events (v0.3.0)
+### Phase 3 — Desk app (v0.3.0)
+
+**What**
+- Angular app in `ui/desk/`: login, policies list and detail, claims list and detail with notes (read only) (ADR-0053).
+- OIDC + PKCE public client `policydesk-desk-spa` in the Keycloak realm and in Entra (Bicep).
+- CORS for `http://localhost:4200` and the GitHub Pages origin in YARP and APIM.
+- "Demo backend is offline" banner.
+- Workflow: build and publish to GitHub Pages on release tags.
+
+**Why:** people and agents on the same governed API (portfolio story); a classic screen for users who do not chat. QA-1, QA-2.
+
+**Done when (local and Azure)**
+- [ ] A clerk logs in and sees policies and claims; a user without `Claims.Read` sees a clear "no access" message (403 from the gateway).
+- [ ] The app on GitHub Pages works against the Azure deploy, and shows the offline banner when Azure is down.
+- [ ] Tokens are in memory only.
+
+### Phase 4 — Writes and events (v0.4.0)
 
 **What**
 - `add_claim_note` with server-enforced confirmation: elicitation, or the two-step fallback (ADR-0025).
@@ -105,6 +123,7 @@ Each spike is an issue with the Spike template (ADR-0048). Spike code is thrown 
 - Worker: Notifier with inbox, fake mailbox with idempotency key (ADR-0032, 0033); queue-length scale rule (ADR-0036).
 - `policydesk-dlq` CLI (list, show, replay).
 - Audit log for writes.
+- Desk app: "Add note" button (with idempotency key).
 
 **Why:** the core integration patterns: safe agent writes, outbox, idempotent consumers, DLQ. QA-2, QA-3, QA-4.
 
@@ -116,7 +135,7 @@ Each spike is an issue with the Spike template (ADR-0048). Spike code is thrown 
 - [ ] A poison message lands in the DLQ; replay after a fix works.
 - [ ] One trace spans API → outbox → Service Bus → Notifier.
 
-### Phase 4 — Documents and RAG (v0.4.0)
+### Phase 5 — Documents and RAG (v0.5.0)
 
 **What**
 - Documents module: `IPolicyDocumentSource`, DE adapter (Azurite / Storage), BG adapter (ADR-0034).
@@ -125,6 +144,7 @@ Each spike is an issue with the Spike template (ADR-0048). Spike code is thrown 
 - Ingestion: heading-based chunking (ADR-0037); embeddings with three modes (ADR-0038, 0040); `VECTOR(1024)` exact search (ADR-0006).
 - Search endpoint with group filter (ADR-0039); tool `search_policy_terms` with progress.
 - MCP resources (policy documents) and prompts (`summarize_claim`, `check_coverage`) (ADR-0024).
+- Desk app: document search page (same search endpoint and group filter).
 
 **Why:** connectors, CDC and RAG with access rights. The second big interview topic. QA-1, QA-2.
 
@@ -135,7 +155,7 @@ Each spike is an issue with the Spike template (ADR-0048). Spike code is thrown 
 - [ ] A connector down longer than CDC retention triggers a full resync.
 - [ ] Prompts and resources appear in MCP Inspector.
 
-### Phase 5 — Polish (v1.0.0)
+### Phase 6 — Polish (v1.0.0)
 
 **What**
 - API `/v2` of one endpoint with a breaking change; `Deprecation`/`Sunset` headers; APIM version + revision demo (ADR-0027).
@@ -150,7 +170,7 @@ Each spike is an issue with the Spike template (ADR-0048). Spike code is thrown 
 
 ### Later (optional, each needs its own issue; paid items need the owner's OK)
 
-Mediator library comparison (ADR-0009) · DiskANN with 50k chunks (ADR-0006) · Event Grid push for DE (ADR-0035) · Service Bus Standard experiment: topics, duplicate detection, sessions (ADR-0029, paid) · APIM AI Gateway tier preview MCP features (ADR-0016) · MCP completion and sampling (ADR-0024) · `ClaimStatusChanged` + status tool (ADR-0033) · PDF parsing (ADR-0037) · Angular desk app (ADR-0007) · k3s homelab target (ADR-0019) · VNet + private endpoints (ADR-0020, paid) · microservices split (ADR-0002).
+Mediator library comparison (ADR-0009) · DiskANN with 50k chunks (ADR-0006) · Event Grid push for DE (ADR-0035) · Service Bus Standard experiment: topics, duplicate detection, sessions (ADR-0029, paid) · APIM AI Gateway tier preview MCP features (ADR-0016) · MCP completion and sampling (ADR-0024) · `ClaimStatusChanged` + status tool (ADR-0033) · PDF parsing (ADR-0037) · k3s homelab target (ADR-0019) · VNet + private endpoints (ADR-0020, paid) · microservices split (ADR-0002).
 
 ---
 
@@ -173,6 +193,7 @@ Mediator library comparison (ADR-0009) · DiskANN with 50k chunks (ADR-0006) · 
 | OpenTelemetry + Application Insights | One trace end to end; €0 with caps | [0042](architecture/adr/0042-opentelemetry-app-insights-capped.md) |
 | Azure OpenAI `text-embedding-3-large` / Ollama `bge-m3` | Embeddings (owner-approved tiny cost) / free for visitors | [0038](architecture/adr/0038-embeddings-ollama-local-azure-openai.md), [0040](architecture/adr/0040-embeddings-large-and-owner-dev-on-azure.md) |
 | Microsoft.Extensions.AI (`IEmbeddingGenerator`) | One interface for all embedding modes | [0038](architecture/adr/0038-embeddings-ollama-local-azure-openai.md) |
+| Angular (latest stable) + GitHub Pages | Desk app for people; €0 hosting | [0053](architecture/adr/0053-angular-desk-app-github-pages.md) |
 | Azure Container Apps (Consumption) + jobs | Hosting, scale to zero; €0 | [0019](architecture/adr/0019-azure-container-apps-consumption.md), [0036](architecture/adr/0036-connectors-as-scheduled-jobs.md) |
 | Bicep + Graph extension + azd | Infra incl. Entra as code; up/down | [0041](architecture/adr/0041-bicep-and-azd.md) |
 | GitHub Actions + OIDC + GHCR | CI/CD without secrets; free registry | [0050](architecture/adr/0050-github-actions-ci-manual-deploy.md) |
@@ -197,6 +218,7 @@ Exact package versions are pinned in `Directory.Packages.props` at implementatio
 | Free grants exceeded (Container Apps, App Insights, SQL) | Unexpected cost | €1 budget alert, caps, nightly teardown, scale to zero |
 | Embedding model retirement | Re-index needed | Track the date; one-command re-index (ADR-0038) |
 | Phase 1 grows too big | Late first demo | Strict "one thin slice"; anything extra moves to Phase 2 |
+| Tokens in the browser (desk app) | Token theft via XSS | In-memory tokens, short lifetimes, CSP meta tag; BFF named as the production alternative (ADR-0053) |
 
 ---
 
@@ -212,7 +234,7 @@ Exact package versions are pinned in `Directory.Packages.props` at implementatio
 | App Insights + Log Analytics | Pay-as-you-go, 0.15 GB/day cap | €0 (5 GB free) | Session only |
 | Azure OpenAI embeddings | Pay-per-token, no fixed fee | < €0.01/month (**owner-approved**) | May stay |
 | Entra ID | Free | €0 | Stays |
-| GitHub (Actions, GHCR, CodeQL) | Free for public repos | €0 | Stays |
+| GitHub (Actions, GHCR, CodeQL, Pages) | Free for public repos | €0 | Stays |
 | Budget alert | — | — | **€1**, stays |
 
 Teardown: `azd down --purge` by hand after each session, plus the nightly `teardown.yml`.

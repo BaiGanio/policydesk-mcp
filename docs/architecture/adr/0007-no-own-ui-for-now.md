@@ -1,6 +1,6 @@
 # ADR-0007: No own UI for now
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0053](0053-angular-desk-app-github-pages.md)
 - **Date:** 2026-12-02
 - **Related:** open question K1, [vision.md](../../vision.md) non-goals
 

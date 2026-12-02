@@ -400,3 +400,11 @@ A: A short root `CLAUDE.md` with the commands, the workflow (issue → branch �
 
 **Q: How do you balance tests and delivery speed?**
 A: A test budget: 3–5 tests per task that prove the main behaviour and the main security rule. Everything else goes into a carry-forward issue per milestone, so it is visible and planned, not forgotten. Cross-cutting automatic checks (contract diff, permission matrix, architecture tests, secret scan) are written once and protect every task.
+
+## ADR-0053 — Desk app for people
+
+**Q: How do people and agents share the same backend safely?**
+A: Both go through the same gateway path and the same permission matrix. The desk app logs the user in with PKCE and calls the API directly as the user. The agent goes through the MCP server, which exchanges the user's token for an API token. Either way, the API sees the real user and checks the same roles.
+
+**Q: Where do you keep tokens in a single-page app?**
+A: In memory, short-lived, never in localStorage, with a Content-Security-Policy. The enterprise-preferred pattern is a BFF (backend for frontend) that keeps tokens on the server and gives the browser only a cookie. GitHub Pages is static, so we cannot host one; I would use a BFF in production.

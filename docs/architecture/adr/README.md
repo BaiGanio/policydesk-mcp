@@ -20,7 +20,7 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0004](0004-dotnet-11.md) | Use .NET 11 | Accepted |
 | [0005](0005-local-orchestration-aspire-after-spike.md) | Local orchestration with Aspire, after a spike | Proposed |
 | [0006](0006-sql-server-everywhere.md) | SQL Server everywhere (local and Azure) | Accepted |
-| [0007](0007-no-own-ui-for-now.md) | No own UI for now | Accepted |
+| [0007](0007-no-own-ui-for-now.md) | No own UI for now | Superseded by 0053 |
 | [0008](0008-vertical-slices-per-module.md) | Vertical slices inside each module | Accepted |
 | [0009](0009-light-cqrs-plain-handlers-ef-core.md) | Light CQRS with plain handlers and EF Core | Accepted |
 | [0010](0010-one-solution-repo-layout.md) | One solution, repo layout | Accepted |
@@ -65,4 +65,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0049](0049-one-semver-for-the-repo.md) | One SemVer version for the whole repo, releases per milestone | Accepted |
 | [0050](0050-github-actions-ci-manual-deploy.md) | GitHub Actions CI, manual deploy with nightly teardown, public repo | Accepted |
 | [0051](0051-one-root-claude-md-for-phase-1.md) | One root CLAUDE.md for the implementation phases | Accepted |
-| [0052](0052-test-budget-and-carry-forward.md) | Test budget: 3–5 tests per task, the rest in a carry-forward issue | Proposed |
+| [0052](0052-test-budget-and-carry-forward.md) | Test budget: 3–5 tests per task, the rest in a carry-forward issue | Accepted |
+| [0053](0053-angular-desk-app-github-pages.md) | Angular desk app on GitHub Pages | Proposed |

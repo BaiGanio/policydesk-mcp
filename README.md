@@ -16,11 +16,13 @@ The domain is a small **fake insurance desk**: policies, claims and policy docum
 
 ## Architecture at a glance
 
-Four programs (blue) and the services around them. Open decisions are marked *(open)*.
+Our programs (blue) and the services around them. Open decisions are marked *(open)*.
 
 ```mermaid
 flowchart LR
   agent["AI agent / MCP client<br/>(chat app, MCP Inspector)"]
+  clerk(["Desk clerk"])
+  spa["Desk app (Angular)<br/>GitHub Pages"]
   idp["Identity provider<br/>Keycloak locally · Entra ID in Azure"]
 
   subgraph PD["PolicyDesk"]
@@ -54,9 +56,12 @@ flowchart LR
   wrk --> emb
   wrk --> mail
   agent -.->|"login (PKCE)"| idp
+  clerk --> spa
+  spa -->|"REST + user token"| apigw
+  spa -.->|"login (PKCE)"| idp
 
   classDef prog fill:#dbeafe,stroke:#1e40af,color:#000
-  class gw,mcp,api,wrk prog
+  class gw,mcp,api,wrk,spa prog
 ```
 
 | Part | Job | Decided in |
@@ -66,6 +71,7 @@ flowchart LR
 | **API gateway hop** | YARP locally, APIM (Consumption, €0) in Azure: token, role, rate limit, versions | [ADR-0016](docs/architecture/adr/0016-apim-consumption-zero-cost.md) |
 | **PolicyDesk.Api** | System of record for policies and claims. Writes events through an outbox. | [ADR-0002](docs/architecture/adr/0002-three-programs-modular-inside.md), [ADR-0009](docs/architecture/adr/0009-light-cqrs-plain-handlers-ef-core.md) |
 | **PolicyDesk.Worker** | Sends fake emails on claim events. Pulls documents from two countries, chunks, embeds, and serves search. | [ADR-0002](docs/architecture/adr/0002-three-programs-modular-inside.md) |
+| **Desk app** | Angular screens for people: policies, claims, documents. Same API and permissions as agents. GitHub Pages (€0). | [ADR-0053](docs/architecture/adr/0053-angular-desk-app-github-pages.md) |
 | **SQL Server** | Data and vectors. One server, one database per program. Local container, Azure SQL free offer in the cloud. | [ADR-0006](docs/architecture/adr/0006-sql-server-everywhere.md) |
 | **Identity provider** | Logs users in. Keycloak locally, Entra ID in Azure. | [ADR-0011](docs/architecture/adr/0011-keycloak-local-entra-id-azure.md) |
 

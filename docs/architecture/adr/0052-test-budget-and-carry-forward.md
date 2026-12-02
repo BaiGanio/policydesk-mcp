@@ -1,6 +1,6 @@
 # ADR-0052: Test budget — 3 to 5 tests per task, the rest in a carry-forward issue
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Amends:** [ADR-0044](0044-definition-of-done.md) (behaviour item), [ADR-0045](0045-test-first-where-it-pays-off.md) (scope of test-first), [MCP tool design guideline](../../guidelines/mcp-tool-design.md) (tests section)
 - **Related:** [ADR-0048](0048-github-issues-milestones-board.md), question I3

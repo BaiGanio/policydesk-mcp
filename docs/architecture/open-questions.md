@@ -110,4 +110,4 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 ## K. User interface
 
-**K1. Do we build our own UI?** Or only use existing tools for the demo (an MCP client, MCP Inspector, the Aspire dashboard, a fake mailbox web page)? If we build one: what for, and when? → [ADR-0007](adr/0007-no-own-ui-for-now.md) (not now; decide again after the first end-to-end demo)
+**K1. Do we build our own UI?** Or only use existing tools for the demo (an MCP client, MCP Inspector, the Aspire dashboard, a fake mailbox web page)? If we build one: what for, and when? → [ADR-0007](adr/0007-no-own-ui-for-now.md), superseded by [ADR-0053](adr/0053-angular-desk-app-github-pages.md) (Angular desk app on GitHub Pages)
