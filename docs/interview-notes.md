@@ -208,3 +208,14 @@ A: To learn the broker in depth: peek-lock, complete, abandon, dead-letter and d
 
 **Q: When do you abandon and when do you dead-letter?**
 A: Abandon for temporary errors, so the broker retries until the max delivery count. Dead-letter right away for poison messages that will never succeed: bad JSON, unknown type, failed validation.
+
+## ADR-0031 — Outbox
+
+**Q: What problem does the outbox pattern solve?**
+A: Saving data and sending a message are two systems; you cannot commit both atomically. With an outbox, the event is written to a table in the same database transaction as the change. A relay sends it later. No lost events, and no events for rolled-back changes.
+
+**Q: How do you stop two relay instances from sending the same row?**
+A: The relay reads with `UPDLOCK, READPAST` in a short transaction. Each instance skips rows another one has locked. A crash after send but before marking can still resend, so delivery is at-least-once and consumers must be idempotent.
+
+**Q: Polling or CDC for the relay?**
+A: Polling: simple and testable, about one second of delay. CDC avoids polling but adds setup and delay. CDC fits better for reading changes from a legacy database you do not own.

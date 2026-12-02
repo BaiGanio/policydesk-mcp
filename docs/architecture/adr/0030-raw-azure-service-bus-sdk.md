@@ -1,6 +1,6 @@
 # ADR-0030: Raw Azure Service Bus SDK, no messaging framework
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question F2, [ADR-0009](0009-light-cqrs-plain-handlers-ef-core.md), [ADR-0029](0029-service-bus-basic-queues-only.md), questions F3, F4
 

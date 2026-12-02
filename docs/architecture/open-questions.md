@@ -67,14 +67,14 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 **F1. Broker.** Azure Service Bus in cloud. Locally: Service Bus emulator, RabbitMQ, or something else? → [ADR-0029](adr/0029-service-bus-basic-queues-only.md)
 **F2. Library.** Raw Azure SDK, Wolverine, MassTransit (check license — v9 is commercial), or Rebus? → [ADR-0030](adr/0030-raw-azure-service-bus-sdk.md)
-**F3. Outbox.** Hand-rolled outbox table, or the library's outbox?
+**F3. Outbox.** Hand-rolled outbox table, or the library's outbox? → [ADR-0031](adr/0031-polling-outbox-relay.md)
 **F4. Idempotency, retries, DLQ, ordering.** Which rules and patterns? How do we replay DLQ messages?
 **F5. Which events?** First candidates: `ClaimStatusChanged`, `ClaimNoteAdded`, `DocumentChanged`.
 
 ## G. Connectors and ingestion
 
 **G1. Connector contract.** One interface + one adapter per country + a canonical document model?
-**G2. Change detection.** Polling with "changed since" (ETL), events from the source, or CDC? Which for which source?
+**G2. Change detection.** Polling with "changed since" (ETL), events from the source, or CDC? Which for which source? Idea from F3: make Country B's legacy system a small fake database and read it with CDC.
 **G3. Hosting of connectors and pipeline.** Background services in a worker, Azure Functions, or Container Apps jobs?
 **G4. Parsing and chunking.** Markdown only first, PDF later? Chunk size and overlap?
 **G5. Embeddings and index.** Ollama locally / Azure OpenAI in cloud? pgvector or Azure AI Search? → Index store: SQL Server vectors, [ADR-0006](adr/0006-sql-server-everywhere.md). Embedding provider: still open.
