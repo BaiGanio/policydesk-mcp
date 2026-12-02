@@ -65,7 +65,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 ## F. Events and messaging
 
-**F1. Broker.** Azure Service Bus in cloud. Locally: Service Bus emulator, RabbitMQ, or something else?
+**F1. Broker.** Azure Service Bus in cloud. Locally: Service Bus emulator, RabbitMQ, or something else? → [ADR-0029](adr/0029-service-bus-basic-queues-only.md)
 **F2. Library.** Raw Azure SDK, Wolverine, MassTransit (check license — v9 is commercial), or Rebus?
 **F3. Outbox.** Hand-rolled outbox table, or the library's outbox?
 **F4. Idempotency, retries, DLQ, ordering.** Which rules and patterns? How do we replay DLQ messages?

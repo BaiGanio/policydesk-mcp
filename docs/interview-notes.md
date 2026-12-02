@@ -192,3 +192,11 @@ A: A version is a separate contract that consumers choose (`/v1`, `/v2`). A revi
 
 **Q: Contract-first or code-first?**
 A: Code-first, but the contract is a committed, reviewed artifact. CI fails if the generated OpenAPI differs from the committed file, and a diff tool blocks breaking changes in an existing version. Events have committed JSON examples with snapshot tests on both sides. With many consuming teams I would go contract-first, and use AsyncAPI for events.
+
+## ADR-0029 — Service Bus Basic
+
+**Q: Why Service Bus Basic and not Standard?**
+A: Cost (€0 rule) and need. All consumers are in one program, so queues are enough; no fan-out to many programs. Basic still teaches peek-lock, retries, dead-lettering and managed identity. We handle duplicates with an idempotent consumer instead of broker duplicate detection, which is the more portable lesson.
+
+**Q: When would you need topics?**
+A: When several independent programs must each get every event. Then each gets its own subscription with its own filters and dead-letter queue.

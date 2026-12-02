@@ -33,7 +33,7 @@ flowchart LR
 
   dbApi[("SQL Server<br/>API database")]
   dbWrk[("SQL Server<br/>Worker database + vectors")]
-  bus[["Message broker<br/>(open: F1)"]]
+  bus[["Azure Service Bus Basic<br/>queues · emulator locally"]]
   srcDE["Country A source<br/>blob storage"]
   srcBG["Country B source<br/>legacy HTTP service"]
   emb["Embedding provider<br/>(open: G5)"]
