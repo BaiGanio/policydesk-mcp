@@ -1,6 +1,6 @@
 # ADR-0043: Resilience — standard handler everywhere, idempotency keys on writes
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question I2, [ADR-0013](0013-on-behalf-of-token-exchange.md), [ADR-0017](0017-own-yarp-gateway.md), [ADR-0025](0025-ai-risks-server-enforced-confirmation.md), [ADR-0032](0032-inbox-idempotency-retries-dlq.md), [ADR-0035](0035-change-detection-polling-de-cdc-bg.md), [ADR-0040](0040-embeddings-large-and-owner-dev-on-azure.md)
 

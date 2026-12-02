@@ -92,7 +92,11 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 **I1. Observability.** OpenTelemetry → Aspire dashboard locally, Application Insights in Azure? Correlation id strategy? → [ADR-0042](adr/0042-opentelemetry-app-insights-capped.md)
 **I2. Resilience.** `Microsoft.Extensions.Http.Resilience` standard handler? Timeouts, retries, circuit breakers — where? → [ADR-0043](adr/0043-resilience-and-idempotency-keys.md)
-**I3. Test strategy.** Unit / integration (Testcontainers) / fake external systems (WireMock.Net) / contract tests (OpenAPI diff, MCP `tools/list` snapshot, Pact?) / end-to-end with an MCP client.
+**I3. Test strategy.** Unit / integration (Testcontainers) / fake external systems (WireMock.Net) / contract tests (OpenAPI diff, MCP `tools/list` snapshot, Pact?) / end-to-end with an MCP client. → **Later** (owner, 2026-12-02). Decide before the CI setup in Phase 1. Open points:
+  - When end-to-end tests run: on every PR, or on `main` + nightly + by hand.
+  - Repo public or private (GitHub Actions free minutes).
+  - Draft layers: unit (xUnit v3); integration (Testcontainers, ASP.NET Core test server); fakes (WireMock.Net, Azurite); contract (OpenAPI drift + oasdiff, event and MCP snapshots with Verify, permission matrix); architecture tests; end-to-end (Aspire testing + MCP client).
+
 **I4. Definition of done** for a feature.
 **I5. Test-first (TDD) or test-after?** Strict TDD everywhere, or TDD for domain logic and test-after for wiring and infrastructure?
 

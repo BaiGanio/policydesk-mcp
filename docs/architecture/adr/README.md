@@ -56,4 +56,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0040](0040-embeddings-large-and-owner-dev-on-azure.md) | Embeddings: text-embedding-3-large in Azure, owner dev uses Azure too | Accepted |
 | [0041](0041-bicep-and-azd.md) | Infrastructure as code with Bicep and azd | Accepted |
 | [0042](0042-opentelemetry-app-insights-capped.md) | OpenTelemetry everywhere, Application Insights in Azure with a cap | Accepted |
-| [0043](0043-resilience-and-idempotency-keys.md) | Resilience: standard handler, idempotency keys on writes | Proposed |
+| [0043](0043-resilience-and-idempotency-keys.md) | Resilience: standard handler, idempotency keys on writes | Accepted |
