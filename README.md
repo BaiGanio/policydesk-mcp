@@ -30,4 +30,5 @@ We first agree on the architecture style, the logical components and the main de
 | [docs/architecture/open-questions.md](docs/architecture/open-questions.md) | Decisions we must make, with options |
 | [docs/architecture/adr/](docs/architecture/adr/) | Architecture Decision Records |
 | [docs/concepts/](docs/concepts/) | Learning notes on each topic |
+| [docs/interview-notes.md](docs/interview-notes.md) | Short interview questions and answers, one per decision |
 | [docs/roadmap-draft.md](docs/roadmap-draft.md) | First rough idea of phases (will be replaced by the real plan) |

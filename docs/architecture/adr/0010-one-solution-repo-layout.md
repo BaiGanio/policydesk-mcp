@@ -56,16 +56,38 @@ Rules:
 1. **Names:** `PolicyDesk.<Part>`. Modules: `PolicyDesk.<Module>` and `PolicyDesk.<Module>.Contracts`.
 2. **Central package management:** every NuGet version lives in `Directory.Packages.props`. Projects never set a version.
 3. **Connectors start as folders** inside `PolicyDesk.Documents`. They become projects only if the worker is split (ADR-0002).
-4. **Contracts across programs:** see "Open point" below. Until it is decided, no host program references another host's modules.
+4. **Contracts across programs:** each consumer owns its copy (see below). A host program never references another host's modules or `*.Contracts`.
 
-## Open point — sharing contracts across programs
+## Sharing contracts
 
-To be decided before this ADR is accepted. See the owner discussion of 2026-12-02.
+There are two kinds of contracts:
+
+| Kind | Example | Risk |
+|---|---|---|
+| Inside one program (module → module) | Claims → Policies, both in the API | Low: they build and deploy together. |
+| Across programs (over the network) | MCP server → API (HTTP); API → Worker (`ClaimNoteAdded`) | High: a mismatch breaks at runtime, not at build time. |
+
+**Inside one program:** modules reference `*.Contracts` as a project reference (ADR-0008).
+
+**Across programs:** we considered two options.
+- **Shared code** (project reference to `*.Contracts`): fastest, the compiler finds breaks. But every change forces all consumers to update together. It leads to a "distributed monolith" and makes a later split harder.
+- **Each consumer owns its copy, plus contract tests:** chosen.
+
+Rules for cross-program contracts:
+1. **The consumer owns its DTOs.** It declares only the fields it needs and ignores unknown fields ("tolerant reader").
+   - The MCP server has its own small DTOs (it shapes data for the model anyway, ADR-0003).
+   - The Worker has its own copy of each event it consumes.
+2. **The producer publishes the contract:** OpenAPI for HTTP, and a JSON example or schema per event.
+3. **CI checks the contract:** an OpenAPI diff for HTTP, and snapshot tests of event JSON. A breaking change fails the build. Details in C4 and I3.
+4. **Changes are additive only.** Removing or renaming a field needs a new version (`/v2/...`, or a new event type such as `ClaimNoteAdded.v2`).
+
+Why: it is the pattern large organisations use between separately deployed services. Each program can move to its own repo later with no code change. The cost is small: few DTOs, 2–3 events.
 
 ## Consequences
 
 - Good: one `dotnet build` and one `dotnet test` for everything.
-- Bad / trade-offs we accept: we must guard against coupling programs through shared projects (architecture tests, I3).
+- Bad / trade-offs we accept: some DTOs exist twice (producer and consumer). Contract tests are needed to catch drift.
+- Architecture tests check that no host references another host's modules or `*.Contracts`.
 - Follow-up work:
   - Check in spike S1 that `dotnet new sln` on .NET 11 creates `.slnx`.
   - C4 and I3: contract-first or code-first, and contract tests.

@@ -21,6 +21,7 @@ Follow `docs/sessions/01-architecture-brainstorm.md`. Phase 0 ends only when the
 - For each decision: give **at most 2 real options**, the trade-offs that matter, and **your recommendation**. Then wait for the owner.
 - Ask "why" questions. Challenge weak choices. This is a discussion, not a form.
 - Write the ADR **right after** a decision. Status `Proposed` until the owner accepts, then `Accepted`.
+- With each new ADR, add a short question and answer to `docs/interview-notes.md`.
 - Keep `open-questions.md` up to date: link each closed question to its ADR.
 - If a decision depends on another one, say so and do the other one first.
 - Check facts that change often (library versions, Azure tiers and prices, MCP spec, SDK APIs) against current docs before you recommend them. Say when you are not sure.

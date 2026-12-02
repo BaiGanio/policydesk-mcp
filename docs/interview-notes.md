@@ -1,0 +1,62 @@
+# Interview notes
+
+One short question and answer per decision. Use them to explain the project in an interview or a demo.
+Each entry links to its ADR. Keep answers short: what we chose, why, and the trade-off.
+
+---
+
+## ADR-0002 — Three programs, modular inside
+
+**Q: Why not microservices from the start?**
+A: Our topics (gateway, tokens, events) need real process boundaries, but only a few. Three programs give every topic a real network hop. Microservices would add setup and cost that teach nothing new. To keep a later split cheap, each module owns its data and talks only through contracts. Architecture tests check it.
+
+## ADR-0003 — MCP server is a separate program
+
+**Q: Why not put the MCP endpoint inside the API?**
+A: A separate MCP server makes the user token cross a real hop, so we can do On-Behalf-Of (swap the user's token for a token for the API). The gateway protects both hops. The system of record stays clean, which matches real life, where you often cannot change the backend. Trade-off: one more program and more latency.
+
+## ADR-0004 — .NET 11
+
+**Q: Why an STS release instead of LTS?**
+A: Since 2025, STS releases get 24 months of support. So .NET 11 and .NET 10 end support at about the same time (Nov 2028). We get the newer platform for free. We will move to .NET 12 LTS when it ships.
+
+## ADR-0005 — Aspire, after a spike
+
+**Q: How did you decide on a tool you had never used?**
+A: With a time-boxed spike: 2 hours, 4 pass/fail checks. If it fails, we fall back to Docker Compose. The cost of a wrong guess is 2 hours. The demo rules (pre-pull script, Compose export, under 5 minutes) hold either way.
+
+## ADR-0006 — SQL Server everywhere
+
+**Q: Why SQL Server and not PostgreSQL with pgvector?**
+A: The Azure SQL free offer means zero database cost in the cloud. SQL Server now has a native `VECTOR` type, and EF Core supports it. We use one engine everywhere, so tests prove what runs in production. We rejected the mix (PostgreSQL locally, SQL Server in Azure). Fallback: move only the Search store to pgvector.
+
+**Q: Why no vector index?**
+A: A few hundred chunks. Exact search takes milliseconds and is always correct. An approximate index (DiskANN) helps only at large scale, and it makes permission filters harder. We plan a later experiment with 50,000 chunks.
+
+## ADR-0007 — No own UI
+
+**Q: How do you demo without a UI?**
+A: Existing tools cover everything: an MCP chat client, MCP Inspector, the Aspire dashboard, a fake mailbox page and `.http` files. Time goes into the integration topics.
+
+## ADR-0008 — Vertical slices
+
+**Q: Why not Clean Architecture?**
+A: Clean Architecture per module means 12+ projects, and one feature touches 3–4 of them. Vertical slices keep one feature in one folder, which gives small diffs. We keep the best part of Clean Architecture: a pure domain with no EF Core or ASP.NET types. Architecture tests guard the rules.
+
+## ADR-0009 — Light CQRS, plain handlers
+
+**Q: Do you use CQRS? Why no MediatR?**
+A: Light CQRS: one database, separate command and query handlers. Queries project straight to DTOs with no tracking. Endpoints call handler classes directly, so there is no extra layer and no license to manage. We may try a mediator library after the demo works.
+
+## ADR-0010 — Repo layout and sharing contracts
+
+**Q: How do separately deployed services share contracts?**
+A: Three common ways:
+1. Shared code (a project or NuGet package). Fast, but every change forces all consumers to update. This leads to a "distributed monolith".
+2. A shared schema (OpenAPI, AsyncAPI), with code generated on each side.
+3. Each consumer owns its copy and reads only the fields it needs ("tolerant reader"), plus contract tests in CI.
+
+We use 3 across programs and project references only inside one program. Changes are additive. A breaking change needs a new version, for example `ClaimNoteAdded.v2`.
+
+**Q: What breaks if you share a DTO library between services?**
+A: Deploy independence. One renamed field means every consumer must rebuild and redeploy at the same time. Without contract tests, the break shows up at runtime.
