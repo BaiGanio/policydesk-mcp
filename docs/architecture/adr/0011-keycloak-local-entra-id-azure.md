@@ -1,6 +1,6 @@
 # ADR-0011: Keycloak locally, Entra ID in Azure
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question E1, [ADR-0005](0005-local-orchestration-aspire-after-spike.md), questions B5, E2, E3
 

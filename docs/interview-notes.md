@@ -65,3 +65,17 @@ A: Deploy independence. One renamed field means every consumer must rebuild and 
 
 **Q: Why two identity providers? Isn't that extra work?**
 A: Keycloak in a container gives visitors users and roles with zero setup, and it works offline. Entra ID in Azure teaches managed identities and On-Behalf-Of. The code depends on OIDC standards (authority, audience, JWT), not on a vendor. Roles are mapped in one place, and token exchange sits behind one interface. The cost is two small implementations and keeping role names in sync, which a test checks.
+
+## ADR-0012 — MCP auth: the MCP server validates, the gateway too
+
+**Q: How does an MCP client get access to your MCP server?**
+A: The MCP server is an OAuth resource server. It publishes Protected Resource Metadata, so the client knows which identity provider to use. The client logs the user in with authorization code + PKCE and asks for a token whose audience is the MCP server. The MCP server validates that token. In Azure, the gateway checks it again.
+
+**Q: Why PKCE and no client secret?**
+A: MCP clients run on user machines. They are public clients and cannot keep a secret. PKCE binds each login to a one-time random value, so a stolen login code is useless. Our server-side programs are confidential clients: they use a managed identity in Azure.
+
+**Q: Can the MCP server forward the user's token to the backend API?**
+A: No. The MCP spec forbids token passthrough. The MCP server gets a new token for the API (On-Behalf-Of or token exchange). Each token is valid only for one audience.
+
+**Q: What would an enterprise add?**
+A: Conditional access (managed devices, MFA), private networking, an allow-list of approved clients, and central security logging. We skipped them because of cost. We know where they plug in.

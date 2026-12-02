@@ -24,4 +24,5 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0008](0008-vertical-slices-per-module.md) | Vertical slices inside each module | Accepted |
 | [0009](0009-light-cqrs-plain-handlers-ef-core.md) | Light CQRS with plain handlers and EF Core | Accepted |
 | [0010](0010-one-solution-repo-layout.md) | One solution, repo layout | Accepted |
-| [0011](0011-keycloak-local-entra-id-azure.md) | Keycloak locally, Entra ID in Azure | Proposed |
+| [0011](0011-keycloak-local-entra-id-azure.md) | Keycloak locally, Entra ID in Azure | Accepted |
+| [0012](0012-mcp-server-validates-tokens-gateway-too.md) | MCP server validates tokens, the gateway checks them too | Proposed |

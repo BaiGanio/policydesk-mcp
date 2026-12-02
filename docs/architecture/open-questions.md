@@ -12,6 +12,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 | Id | Question | Time limit | Decides |
 |---|---|---|---|
 | S1 | Do .NET 11, the MCP C# SDK, Aspire and Testcontainers work together? Can the owner work with Aspire? Does SQL Server 2025 run on the Mac with a vector query? Does the Azure SQL free offer accept `VECTOR`? | 2–3 h | [ADR-0004](adr/0004-dotnet-11.md) fallback, [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md), [ADR-0006](adr/0006-sql-server-everywhere.md) |
+| S2 | Does MCP Inspector log in through Keycloak with PKCE and call one tool on the MCP server, with the token audience checked? How does the MCP C# SDK serve the resource metadata? | 2 h | [ADR-0012](adr/0012-mcp-server-validates-tokens-gateway-too.md) |
 
 ---
 
@@ -36,7 +37,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **B2. SDK and transport.** Official MCP C# SDK (NuGet `ModelContextProtocol`)? Streamable HTTP for remote use; stdio only for local tests?
 **B3. Stateless or stateful sessions.** What does the gateway need? What does scaling need?
 **B4. Tool design rules.** Granularity, naming, read vs write tools, output size, error format the model can act on. Write them as a short guideline.
-**B5. MCP authorization.** How does the MCP spec's OAuth model fit with the gateway and the identity provider? (Check the current MCP authorization spec.)
+**B5. MCP authorization.** How does the MCP spec's OAuth model fit with the gateway and the identity provider? (Check the current MCP authorization spec.) → [ADR-0012](adr/0012-mcp-server-validates-tokens-gateway-too.md)
 **B6. Resources and prompts.** Do we also expose MCP resources (documents) and prompts, or tools only?
 
 ## C. Backend API (system of record)
