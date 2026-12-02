@@ -1,6 +1,6 @@
 # ADR-0003: MCP server is a separate program
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question B1, [ADR-0002](0002-three-programs-modular-inside.md), questions B5, D2, E2
 

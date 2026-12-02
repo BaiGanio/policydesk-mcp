@@ -16,4 +16,5 @@ An ADR is a short file that records **one** important decision: the context, the
 |---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [0002](0002-three-programs-modular-inside.md) | Three programs, each a modular monolith inside | Accepted |
-| [0003](0003-mcp-server-separate-program.md) | MCP server is a separate program | Proposed |
+| [0003](0003-mcp-server-separate-program.md) | MCP server is a separate program | Accepted |
+| [0004](0004-dotnet-11.md) | Use .NET 11 | Proposed |

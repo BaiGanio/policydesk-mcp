@@ -16,7 +16,7 @@ When a question is decided, write `→ ADR-00NN` next to it.
 
 **A3. Repo layout.** One solution with `src/`, `tests/`, `infra/`, `docs/`? Project naming?
 
-**A4. .NET version.** .NET 10 (LTS, supported until Nov 2028) or .NET 11 (STS, newer features, shorter support)? The local SDK is 11.0.100.
+**A4. .NET version.** .NET 10 (LTS, supported until Nov 2028) or .NET 11 (STS, newer features, shorter support)? The local SDK is 11.0.100. → [ADR-0004](adr/0004-dotnet-11.md)
 
 **A5. CQRS.** Split reads and writes into separate models (commands vs queries)? Full CQRS, a light split (separate handlers, one database), or none? A mediator library or plain classes?
 
