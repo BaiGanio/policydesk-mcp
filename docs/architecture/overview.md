@@ -96,8 +96,147 @@ flowchart LR
 
 ## 3. Logical components (C4 level 2)
 
-*To do — session 01, step 4.*
+We run three programs ([ADR-0002](adr/0002-three-programs-modular-inside.md)). Everything else is infrastructure.
+
+```mermaid
+flowchart LR
+  agent[AI agent / MCP client]
+  gw[Gateway]
+  idp[Identity provider]
+  mcp[MCP server]
+  api[Policy & Claims API<br/>Policies, Claims, Outbox]
+  db[(Database)]
+  bus[[Broker]]
+  wrk[Worker<br/>Notifier, Connector DE,<br/>Connector BG, Ingestion, Search]
+  idx[(Search index)]
+  srcDE[Country A source]
+  srcBG[Country B source]
+  llm[Embedding provider]
+  mail[Fake mailbox]
+
+  agent -->|MCP| gw
+  gw --> mcp
+  mcp -->|HTTP| gw
+  gw --> api
+  gw --> wrk
+  api --> db
+  api -->|outbox relay| bus
+  bus --> wrk
+  srcDE --> wrk
+  srcBG --> wrk
+  wrk --> llm
+  wrk --> idx
+  wrk --> mail
+  gw -. validates tokens .-> idp
+```
+
+### Our programs
+
+| Program | Modules | Owns (data) | Talks to | Sync / async |
+|---|---|---|---|---|
+| **MCP server** | Tools | Nothing | API and Worker search, through the gateway | Sync (HTTP) |
+| **Policy & Claims API** | Policies, Claims, Outbox | Policies, claims, notes, outbox rows | Database; broker (through the outbox relay) | Sync in, async out |
+| **Worker** | Notifier, Connector DE, Connector BG, Ingestion, Search | Search index; processed-message log; connector checkpoints | Broker, country sources, embedding provider, search index, fake mailbox | Async in; sync HTTP for search |
+
+### Module jobs
+
+| Module | Job |
+|---|---|
+| Policies | Read policies. |
+| Claims | Read claims, add notes, change status. Writes an outbox row in the same transaction. |
+| Outbox | A relay reads new outbox rows and publishes them to the broker. |
+| Notifier | Consumes claim events. Sends a fake email to the customer (fake mailbox or log). Sends **one** email even if the message comes twice. |
+| Connector DE | Reads documents from blob storage (German, `dd.MM.yyyy`). Maps them to the common document model. |
+| Connector BG | Reads documents from the legacy HTTP service (Bulgarian, other field names). Maps them to the common document model. |
+| Ingestion | Parses, chunks and embeds documents. Replaces only the chunks of the changed document. Stores allowed groups on each chunk. |
+| Search | HTTP endpoint behind the gateway. Searches the index and filters by the user's groups. |
+
+### Infrastructure
+
+| Part | Job | Decided in |
+|---|---|---|
+| Gateway | Checks tokens and roles, rate limits, logs, versions | D1–D4 |
+| Identity provider | Logs users in, issues tokens | E1 |
+| Database | Stores policy and claim data | C3 |
+| Broker | Carries events | F1 |
+| Search index | Stores chunks and vectors | G5 |
+| Embedding provider | Turns text into vectors | G5 |
+| Observability stack | Collects traces, metrics, logs | I1 |
 
 ## 4. Main flows
 
-*To do — session 01, step 4.*
+### Flow 1 — Agent reads a claim status (sync, read)
+
+```mermaid
+sequenceDiagram
+  actor U as User
+  participant A as AI agent
+  participant G as Gateway
+  participant M as MCP server
+  participant P as Policy & Claims API
+  participant D as Database
+  U->>A: "Status of claim CLM-2026-000123?"
+  A->>G: tools/call get_claim_status (user token)
+  G->>G: validate token, rate limit
+  G->>M: forward
+  M->>G: GET /v1/claims/CLM-2026-000123 (token for the API)
+  G->>G: validate token, check Claims.Read
+  G->>P: forward
+  P->>D: read claim
+  P-->>M: claim DTO
+  M-->>A: small answer: id, status, last change
+```
+
+### Flow 2 — Agent adds a claim note (sync write, then async event)
+
+```mermaid
+sequenceDiagram
+  participant A as AI agent
+  participant G as Gateway
+  participant M as MCP server
+  participant P as Policy & Claims API
+  participant D as Database
+  participant B as Broker
+  participant W as Worker (Notifier)
+  A->>G: tools/call add_claim_note (user token)
+  G->>M: forward
+  M->>G: POST /v1/claims/{id}/notes (token for the API)
+  G->>G: check Claims.Write, else 403
+  G->>P: forward
+  P->>D: one transaction: insert note + outbox row
+  P-->>M: 201 Created
+  M-->>A: "Note added"
+  P->>B: relay publishes ClaimNoteAdded
+  B->>W: deliver
+  W->>W: already processed this message id? then skip
+  W->>W: send fake email, record message id
+```
+
+### Flow 3 — A document changes in Country B (async)
+
+```mermaid
+sequenceDiagram
+  participant S as Country B source
+  participant C as Connector BG
+  participant B as Broker
+  participant I as Ingestion
+  participant E as Embedding provider
+  participant X as Search index
+  C->>S: "what changed since checkpoint?"
+  S-->>C: changed documents
+  C->>C: map to common document model, save checkpoint
+  C->>B: DocumentChanged (doc id, version, allowed groups)
+  B->>I: deliver
+  I->>I: parse, chunk
+  I->>E: embed chunks
+  I->>X: delete old chunks of this doc, insert new ones
+```
+
+Later, the agent asks "Does the travel policy in Country B cover lost luggage?". The MCP tool `search_policy_terms` calls the Worker's Search endpoint through the gateway. Search returns only chunks the user's groups may see.
+
+### Open points from these flows
+
+- How the user token becomes a "token for the API": B5, E2.
+- Where roles are checked (gateway only, or also in the API): E3.
+- Whether Connector → Ingestion goes through the broker or in-process: G1, G3.
+
