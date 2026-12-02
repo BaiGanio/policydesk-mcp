@@ -21,3 +21,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0005](0005-local-orchestration-aspire-after-spike.md) | Local orchestration with Aspire, after a spike | Proposed |
 | [0006](0006-sql-server-everywhere.md) | SQL Server everywhere (local and Azure) | Accepted |
 | [0007](0007-no-own-ui-for-now.md) | No own UI for now | Accepted |
+| [0008](0008-vertical-slices-per-module.md) | Vertical slices inside each module | Proposed |

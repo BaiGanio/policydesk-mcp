@@ -21,7 +21,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 - The topics (gateway, events, connectors) need **some** separate parts. How many is enough to learn, without making it heavy?
 - Question: which parts must be separate processes, and which can be modules in one process?
 
-**A2. Code structure inside a service.** Layered / Clean Architecture / vertical slices?
+**A2. Code structure inside a service.** Layered / Clean Architecture / vertical slices? → [ADR-0008](adr/0008-vertical-slices-per-module.md)
 - Question: how much structure does a small learning project need?
 
 **A3. Repo layout.** One solution with `src/`, `tests/`, `infra/`, `docs/`? Project naming?
