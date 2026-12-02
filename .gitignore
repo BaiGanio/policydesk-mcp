@@ -1,0 +1,40 @@
+# OS / editors
+.DS_Store
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+coverage*/
+*.trx
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Secrets and local config — never commit
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.pem
+.claude/settings.local.json
+
+# Infra
+.terraform/
+*.tfstate
+*.tfstate.*
+.azure/

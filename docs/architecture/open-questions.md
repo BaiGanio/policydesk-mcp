@@ -1,0 +1,89 @@
+# Open questions
+
+Decisions to make in the architecture brainstorm. Options listed here are **starting points**, not a complete list.
+When a question is decided, write `→ ADR-00NN` next to it.
+
+---
+
+## A. Style and structure
+
+**A1. Overall style.** Modular monolith, a few services, or full microservices?
+- The topics (gateway, events, connectors) need **some** separate parts. How many is enough to learn, without making it heavy?
+- Question: which parts must be separate processes, and which can be modules in one process?
+
+**A2. Code structure inside a service.** Layered / Clean Architecture / vertical slices?
+- Question: how much structure does a small learning project need?
+
+**A3. Repo layout.** One solution with `src/`, `tests/`, `infra/`, `docs/`? Project naming?
+
+**A4. .NET version.** .NET 10 (LTS, supported until Nov 2028) or .NET 11 (STS, newer features, shorter support)? The local SDK is 11.0.100.
+
+## B. MCP server
+
+**B1. Placement.** A separate MCP server that calls the backend API, or an MCP endpoint inside the API?
+**B2. SDK and transport.** Official MCP C# SDK (NuGet `ModelContextProtocol`)? Streamable HTTP for remote use; stdio only for local tests?
+**B3. Stateless or stateful sessions.** What does the gateway need? What does scaling need?
+**B4. Tool design rules.** Granularity, naming, read vs write tools, output size, error format the model can act on. Write them as a short guideline.
+**B5. MCP authorization.** How does the MCP spec's OAuth model fit with the gateway and the identity provider? (Check the current MCP authorization spec.)
+**B6. Resources and prompts.** Do we also expose MCP resources (documents) and prompts, or tools only?
+
+## C. Backend API (system of record)
+
+**C1. API style.** Minimal APIs or controllers? OpenAPI generation?
+**C2. Versioning.** URL (`/v1/`) vs header? How do gateway versions/revisions map to it? Deprecation rules?
+**C3. Data store.** PostgreSQL, SQL Server or SQLite? EF Core or Dapper?
+**C4. Contract-first or code-first?**
+
+## D. Gateway
+
+**D1. Cloud gateway.** Azure API Management — which tier (Consumption, Developer, Basic v2, Standard v2)? Which policies do we need, and does the tier support them? Check prices.
+**D2. APIM MCP features.** APIM can expose REST APIs as MCP servers and front existing MCP servers. Use that, or plain HTTP pass-through? (Check current docs and status.)
+**D3. Local development.** No gateway locally, a simple reverse proxy (e.g. YARP), or the APIM self-hosted gateway in Docker?
+**D4. Policy as code.** How do we keep APIM policies in Git and deploy them?
+
+## E. Identity and security
+
+**E1. Identity provider.** Entra ID only, Keycloak only, or Keycloak locally + Entra ID in Azure?
+**E2. User delegation.** On-Behalf-Of flow from MCP server to API, or token pass-through, or app-only (client credentials) + user claim? Trade-offs?
+**E3. Roles and scopes.** `Claims.Read`, `Claims.Write` … where are they checked: gateway, MCP server, API, or all?
+**E4. Secrets.** Managed identity + Key Vault in Azure. Locally: user-secrets, `.env`, or emulators?
+**E5. Network.** How far do we go: public endpoints with auth only, or private endpoints / VNet? (Cost!)
+**E6. AI-specific risks.** Prompt injection through tool output, data minimization, audit log, human approval for write tools.
+
+## F. Events and messaging
+
+**F1. Broker.** Azure Service Bus in cloud. Locally: Service Bus emulator, RabbitMQ, or something else?
+**F2. Library.** Raw Azure SDK, Wolverine, MassTransit (check license — v9 is commercial), or Rebus?
+**F3. Outbox.** Hand-rolled outbox table, or the library's outbox?
+**F4. Idempotency, retries, DLQ, ordering.** Which rules and patterns? How do we replay DLQ messages?
+**F5. Which events?** First candidates: `ClaimStatusChanged`, `ClaimNoteAdded`, `DocumentChanged`.
+
+## G. Connectors and ingestion
+
+**G1. Connector contract.** One interface + one adapter per country + a canonical document model?
+**G2. Change detection.** Polling with "changed since" (ETL), events from the source, or CDC? Which for which source?
+**G3. Hosting of connectors and pipeline.** Background services in a worker, Azure Functions, or Container Apps jobs?
+**G4. Parsing and chunking.** Markdown only first, PDF later? Chunk size and overlap?
+**G5. Embeddings and index.** Ollama locally / Azure OpenAI in cloud? pgvector or Azure AI Search?
+**G6. Access rights.** How do document permissions travel to the index and get applied at query time?
+
+## H. Hosting, infra, delivery
+
+**H1. Local orchestration.** Docker Compose or Aspire (formerly .NET Aspire) AppHost?
+**H2. Cloud hosting.** Azure Container Apps, App Service, AKS, or the k3s homelab for some parts?
+**H3. Infrastructure as code.** Bicep, Terraform, or `azd`?
+**H4. CI/CD.** GitHub Actions. Which checks run on every PR?
+**H5. Cost guardrails.** Budget alert, teardown script, which resources may stay.
+
+## I. Quality
+
+**I1. Observability.** OpenTelemetry → Aspire dashboard locally, Application Insights in Azure? Correlation id strategy?
+**I2. Resilience.** `Microsoft.Extensions.Http.Resilience` standard handler? Timeouts, retries, circuit breakers — where?
+**I3. Test strategy.** Unit / integration (Testcontainers) / fake external systems (WireMock.Net) / contract tests (OpenAPI diff, MCP `tools/list` snapshot, Pact?) / end-to-end with an MCP client.
+**I4. Definition of done** for a feature.
+
+## J. Working style
+
+**J1. Branching and PRs.** Trunk-based with short branches? PR template?
+**J2. Commit style.** Conventional commits?
+**J3. Agent rules.** What goes into `CLAUDE.md` for the implementation phases (build/test commands, do-not-touch areas)?

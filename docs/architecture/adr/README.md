@@ -1,0 +1,17 @@
+# Architecture Decision Records (ADRs)
+
+An ADR is a short file that records **one** important decision: the context, the options, the choice and its consequences.
+
+## Rules
+
+- One decision per file. File name: `NNNN-short-title.md` (e.g. `0002-modular-monolith-with-separate-mcp-server.md`).
+- Use [0000-template.md](0000-template.md).
+- Status: `Proposed` → `Accepted` or `Rejected`. Later: `Deprecated` or `Superseded by ADR-NNNN`.
+- Never edit the decision of an accepted ADR. Write a new ADR that supersedes it.
+- Keep it short: one page.
+
+## Index
+
+| # | Title | Status |
+|---|---|---|
+| [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
