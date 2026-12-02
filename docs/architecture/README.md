@@ -4,7 +4,7 @@
 |---|---|
 | [open-questions.md](open-questions.md) | Decisions still to make |
 | [adr/](adr/) | Decisions made, with reasons |
-| `overview.md` | *(created in session 01)* quality attributes, context, components, main flows |
+| [overview.md](overview.md) | Quality attributes, context, components, main flows *(in progress)* |
 
 ## Diagram levels (C4 model)
 
