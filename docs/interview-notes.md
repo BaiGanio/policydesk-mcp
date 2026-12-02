@@ -372,3 +372,8 @@ A: Trunk-based: one issue, one short-lived branch, one small PR, squash merge in
 
 **Q: How do you write commit messages?**
 A: Conventional Commits: `type(scope): summary`, with `!` and a `BREAKING CHANGE:` line for breaking changes, and `Closes #N` to link the issue. With squash merge the PR title becomes the commit, so CI validates the PR title. The history then feeds an automatic changelog.
+
+## ADR-0048 — Issues and planning
+
+**Q: How do you plan and track work?**
+A: Every branch starts from a GitHub issue with testable acceptance criteria. Milestones match the phases of the plan, and each ends with a demo and a release tag. A small board shows progress. Spikes are issues too, with a time limit and pass checks.

@@ -1,6 +1,6 @@
 # ADR-0047: Conventional Commits
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question J2, [ADR-0046](0046-trunk-based-short-branches.md), questions J4, J5, H4
 
