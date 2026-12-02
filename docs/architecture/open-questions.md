@@ -83,7 +83,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 ## H. Hosting, infra, delivery
 
 **H1. Local orchestration.** Docker Compose or Aspire (formerly .NET Aspire) AppHost? → [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md) (waits for spike S1)
-**H2. Cloud hosting.** Azure Container Apps, App Service, AKS, or the k3s homelab for some parts?
+**H2. Cloud hosting.** Azure Container Apps, App Service, AKS, or the k3s homelab for some parts? → [ADR-0019](adr/0019-azure-container-apps-consumption.md)
 **H3. Infrastructure as code.** Bicep, Terraform, or `azd`?
 **H4. CI/CD.** GitHub Actions. Which checks run on every PR?
 **H5. Cost guardrails.** Budget alert, teardown script, which resources may stay. → €0 rule in [ADR-0016](adr/0016-apim-consumption-zero-cost.md)

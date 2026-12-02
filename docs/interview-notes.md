@@ -121,3 +121,8 @@ A: APIM's free tier cannot front the MCP server (no long-running SSE), and there
 
 **Q: How do you manage API gateway configuration?**
 A: Policies are XML files in Git, deployed by infrastructure code. The portal is read-only. A test checks each operation's role against the permission matrix. After a teardown, a redeploy gives the same gateway. For many teams and environments I would add APIOps (extract and publish between environments).
+
+## ADR-0019 — Azure Container Apps
+
+**Q: Where does it run in the cloud, and what does it cost?**
+A: Azure Container Apps on the Consumption plan. The monthly free grant (180,000 vCPU-seconds, 360,000 GiB-seconds, 2M requests) covers about 50 active hours for our four small apps, and they scale to zero when idle. Images come from a free registry. Managed identity works, which we need for token exchange and passwordless access.
