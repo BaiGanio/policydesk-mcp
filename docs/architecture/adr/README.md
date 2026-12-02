@@ -15,4 +15,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | # | Title | Status |
 |---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
-| [0002](0002-three-programs-modular-inside.md) | Three programs, each a modular monolith inside | Proposed |
+| [0002](0002-three-programs-modular-inside.md) | Three programs, each a modular monolith inside | Accepted |

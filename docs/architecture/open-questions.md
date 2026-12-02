@@ -18,6 +18,8 @@ When a question is decided, write `→ ADR-00NN` next to it.
 
 **A4. .NET version.** .NET 10 (LTS, supported until Nov 2028) or .NET 11 (STS, newer features, shorter support)? The local SDK is 11.0.100.
 
+**A5. CQRS.** Split reads and writes into separate models (commands vs queries)? Full CQRS, a light split (separate handlers, one database), or none? A mediator library or plain classes?
+
 ## B. MCP server
 
 **B1. Placement.** A separate MCP server that calls the backend API, or an MCP endpoint inside the API?
@@ -81,9 +83,12 @@ When a question is decided, write `→ ADR-00NN` next to it.
 **I2. Resilience.** `Microsoft.Extensions.Http.Resilience` standard handler? Timeouts, retries, circuit breakers — where?
 **I3. Test strategy.** Unit / integration (Testcontainers) / fake external systems (WireMock.Net) / contract tests (OpenAPI diff, MCP `tools/list` snapshot, Pact?) / end-to-end with an MCP client.
 **I4. Definition of done** for a feature.
+**I5. Test-first (TDD) or test-after?** Strict TDD everywhere, or TDD for domain logic and test-after for wiring and infrastructure?
 
 ## J. Working style
 
 **J1. Branching and PRs.** Trunk-based with short branches? PR template?
 **J2. Commit style.** Conventional commits?
 **J3. Agent rules.** What goes into `CLAUDE.md` for the implementation phases (build/test commands, do-not-touch areas)?
+**J4. Issues and tracking.** Every branch starts from a GitHub issue? Branch naming (e.g. `feat/12-claim-note-tool`)? Labels, milestones per phase, a project board?
+**J5. Versions, tags, releases.** SemVer tags (`v0.1.0`) per milestone? GitHub Releases with a changelog? Tag per program or one tag for the repo?

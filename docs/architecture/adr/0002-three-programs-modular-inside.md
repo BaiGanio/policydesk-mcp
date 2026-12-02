@@ -1,6 +1,6 @@
 # ADR-0002: Three programs, each a modular monolith inside
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question A1, [overview.md](../overview.md) quality attributes
 
