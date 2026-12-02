@@ -33,3 +33,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0017](0017-own-yarp-gateway.md) | Own YARP gateway, locally and in front of the MCP server | Accepted |
 | [0018](0018-apim-policies-xml-in-repo.md) | APIM policies as XML files in the repo | Proposed |
 | [0019](0019-azure-container-apps-consumption.md) | Azure Container Apps (Consumption plan) for cloud hosting | Proposed |
+| [0020](0020-network-identity-is-the-perimeter.md) | Network — identity is the perimeter | Proposed |

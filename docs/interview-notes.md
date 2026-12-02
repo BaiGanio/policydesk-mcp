@@ -126,3 +126,11 @@ A: Policies are XML files in Git, deployed by infrastructure code. The portal is
 
 **Q: Where does it run in the cloud, and what does it cost?**
 A: Azure Container Apps on the Consumption plan. The monthly free grant (180,000 vCPU-seconds, 360,000 GiB-seconds, 2M requests) covers about 50 active hours for our four small apps, and they scale to zero when idle. Images come from a free registry. Managed identity works, which we need for token exchange and passwordless access.
+
+## ADR-0020 — Identity is the perimeter
+
+**Q: How did you secure it without private networking?**
+A: Identity is the perimeter. Every Azure data service has passwords and keys turned off; only managed identities and Entra logins work, so a leaked connection string is useless. Every program validates tokens and roles itself. The MCP server has internal ingress only. Known gap: a caller with a valid token can skip APIM's rate limits, so the API keeps its own limit.
+
+**Q: What would you do with a budget?**
+A: Put the Container Apps environment in a VNet, add private endpoints for SQL, Service Bus, Key Vault and storage, and use a VNet-capable APIM tier. Then the API is internal only and APIM cannot be bypassed.
