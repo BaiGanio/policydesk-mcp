@@ -341,3 +341,14 @@ A: W3C trace context everywhere. HTTP carries `traceparent`; Service Bus message
 
 **Q: How do you keep Application Insights free?**
 A: The first 5 GB per month are free. We cap both Application Insights and the Log Analytics workspace (the effective cap is the lower one, and other resources only respect the workspace cap), sample traces, and keep no personal data in logs.
+
+## ADR-0043 — Resilience and idempotency keys
+
+**Q: When is it safe to retry an HTTP call?**
+A: Reads are safe. Writes are safe only if they are idempotent. We make every write idempotent with an `Idempotency-Key` header: the API stores the key with the first response and replays it for repeats. Same key with a different body is an error; a duplicate while the first is still running gets 409.
+
+**Q: Where do you put retries?**
+A: In the caller, with timeouts, jittered exponential backoff and a circuit breaker (the standard .NET resilience handler). Never in the gateway, to avoid retry storms where each layer multiplies the retries.
+
+**Q: How do HTTP and messaging idempotency fit together?**
+A: Idempotency keys protect the HTTP write; the outbox makes the event part of the same transaction; the inbox protects the consumer. Together: no duplicate writes, no lost events, no duplicate side effects.

@@ -1,6 +1,6 @@
 # ADR-0042: OpenTelemetry everywhere, Application Insights in Azure with a cap
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question I1, QA-3, [ADR-0005](0005-local-orchestration-aspire-after-spike.md), [ADR-0016](0016-apim-consumption-zero-cost.md) (€0 rule), [ADR-0019](0019-azure-container-apps-consumption.md), [ADR-0030](0030-raw-azure-service-bus-sdk.md), [ADR-0031](0031-polling-outbox-relay.md), [ADR-0032](0032-inbox-idempotency-retries-dlq.md), [ADR-0041](0041-bicep-and-azd.md)
 
