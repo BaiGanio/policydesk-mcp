@@ -1,6 +1,6 @@
 # ADR-0048: GitHub Issues, milestones per phase, one project board
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question J4, [ADR-0044](0044-definition-of-done.md), [ADR-0046](0046-trunk-based-short-branches.md), [ADR-0047](0047-conventional-commits.md), question J5, `docs/plan.md` (to come)
 

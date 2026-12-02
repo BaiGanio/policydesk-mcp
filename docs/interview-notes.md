@@ -377,3 +377,8 @@ A: Conventional Commits: `type(scope): summary`, with `!` and a `BREAKING CHANGE
 
 **Q: How do you plan and track work?**
 A: Every branch starts from a GitHub issue with testable acceptance criteria. Milestones match the phases of the plan, and each ends with a demo and a release tag. A small board shows progress. Spikes are issues too, with a time limit and pass checks.
+
+## ADR-0049 — Versions and releases
+
+**Q: How do you version releases?**
+A: One SemVer version for the repo, because all programs ship together. One minor version per milestone, each with a demo, a GitHub Release with notes generated from Conventional Commits, and container images tagged with the version and the commit SHA. Deployments use a version, never `latest`. The API's `/v1` is a separate contract version.
