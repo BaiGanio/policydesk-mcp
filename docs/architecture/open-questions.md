@@ -5,6 +5,16 @@ When a question is decided, write `→ ADR-00NN` next to it.
 
 ---
 
+## Spikes before Phase 1
+
+A spike is a small, time-limited, throwaway test. It answers one question with facts.
+
+| Id | Question | Time limit | Decides |
+|---|---|---|---|
+| S1 | Do .NET 11, the MCP C# SDK, Aspire and Testcontainers work together? Can the owner work with Aspire? | 2 h | [ADR-0004](adr/0004-dotnet-11.md) fallback, [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md) |
+
+---
+
 ## A. Style and structure
 
 **A1. Overall style.** Modular monolith, a few services, or full microservices? → [ADR-0002](adr/0002-three-programs-modular-inside.md)
@@ -71,7 +81,7 @@ When a question is decided, write `→ ADR-00NN` next to it.
 
 ## H. Hosting, infra, delivery
 
-**H1. Local orchestration.** Docker Compose or Aspire (formerly .NET Aspire) AppHost?
+**H1. Local orchestration.** Docker Compose or Aspire (formerly .NET Aspire) AppHost? → [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md) (waits for spike S1)
 **H2. Cloud hosting.** Azure Container Apps, App Service, AKS, or the k3s homelab for some parts?
 **H3. Infrastructure as code.** Bicep, Terraform, or `azd`?
 **H4. CI/CD.** GitHub Actions. Which checks run on every PR?
