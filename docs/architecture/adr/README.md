@@ -36,3 +36,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0020](0020-network-identity-is-the-perimeter.md) | Network — identity is the perimeter | Accepted |
 | [0021](0021-official-mcp-sdk-streamable-http-only.md) | Official MCP C# SDK, Streamable HTTP only | Accepted |
 | [0022](0022-stateless-mcp-server.md) | Stateless MCP server | Proposed |
+| [0023](0023-task-shaped-mcp-tools.md) | Few task-shaped MCP tools, with a design guideline | Proposed |

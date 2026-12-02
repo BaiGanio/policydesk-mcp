@@ -144,3 +144,11 @@ A: stdio has no OAuth; the server takes credentials from the environment. That w
 
 **Q: Does your MCP server keep sessions?**
 A: No. The MCP spec version 2026-07-28 removed protocol-level sessions: every request is a standalone HTTP POST. If the server needs user input mid-call, it returns "input required" and the client retries with the answer. So any replica can serve any request, which fits scale to zero and gateways without sticky routing.
+
+## ADR-0023 — Task-shaped MCP tools
+
+**Q: How do you design MCP tools?**
+A: One tool per real user task, not one per API endpoint. Clear `verb_noun` names, descriptions that say when to use the tool, annotations (read-only, destructive, idempotent), small structured outputs with a cap on list size, strict input validation, and errors that tell the model how to fix the call. A `tools/list` snapshot test catches accidental changes.
+
+**Q: Why not generate tools from OpenAPI?**
+A: Generated CRUD tools are low level. The agent needs more steps, makes more mistakes and gets large outputs. Generation is fine for a quick start; task-shaped tools are better for quality.
