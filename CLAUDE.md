@@ -32,7 +32,7 @@ Follow `docs/sessions/01-architecture-brainstorm.md`. Phase 0 ends only when the
 
 - Simple English: short sentences, active voice, one idea per sentence. Explain a hard word right after it.
 - Concrete over vague: real names, real commands, real examples.
-- Diagrams as Mermaid or plain-text boxes in Markdown.
+- **Diagrams wherever they help** (flows, components, sequences, states), as Mermaid or plain-text boxes in Markdown.
 - ADRs use the template in `docs/architecture/adr/0000-template.md`.
 
 ## Neutrality rule

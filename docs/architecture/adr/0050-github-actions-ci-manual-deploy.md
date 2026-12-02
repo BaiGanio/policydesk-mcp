@@ -1,6 +1,6 @@
 # ADR-0050: GitHub Actions CI, manual deploy with nightly teardown, public repo
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question H4, [ADR-0015](0015-secrets-user-secrets-managed-identity.md), [ADR-0016](0016-apim-consumption-zero-cost.md) (€0 rule), [ADR-0028](0028-code-first-committed-contracts.md), [ADR-0041](0041-bicep-and-azd.md), [ADR-0046](0046-trunk-based-short-branches.md), [ADR-0047](0047-conventional-commits.md), [ADR-0049](0049-one-semver-for-the-repo.md), question I3
 

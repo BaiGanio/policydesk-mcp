@@ -1,6 +1,6 @@
 # ADR-0049: One SemVer version for the whole repo, releases per milestone
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question J5, [ADR-0002](0002-three-programs-modular-inside.md), [ADR-0010](0010-one-solution-repo-layout.md), [ADR-0019](0019-azure-container-apps-consumption.md), [ADR-0027](0027-url-path-versioning.md), [ADR-0047](0047-conventional-commits.md), [ADR-0048](0048-github-issues-milestones-board.md)
 
