@@ -11,7 +11,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 | Id | Question | Time limit | Decides |
 |---|---|---|---|
-| S1 | Do .NET 11, the MCP C# SDK, Aspire and Testcontainers work together? Can the owner work with Aspire? | 2 h | [ADR-0004](adr/0004-dotnet-11.md) fallback, [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md) |
+| S1 | Do .NET 11, the MCP C# SDK, Aspire and Testcontainers work together? Can the owner work with Aspire? Does SQL Server 2025 run on the Mac with a vector query? Does the Azure SQL free offer accept `VECTOR`? | 2–3 h | [ADR-0004](adr/0004-dotnet-11.md) fallback, [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md), [ADR-0006](adr/0006-sql-server-everywhere.md) |
 
 ---
 
@@ -43,7 +43,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 **C1. API style.** Minimal APIs or controllers? OpenAPI generation?
 **C2. Versioning.** URL (`/v1/`) vs header? How do gateway versions/revisions map to it? Deprecation rules?
-**C3. Data store.** PostgreSQL, SQL Server or SQLite? EF Core or Dapper?
+**C3. Data store.** PostgreSQL, SQL Server or SQLite? EF Core or Dapper? → [ADR-0006](adr/0006-sql-server-everywhere.md) (engine). EF Core or Dapper: see A5.
 **C4. Contract-first or code-first?**
 
 ## D. Gateway
@@ -76,7 +76,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **G2. Change detection.** Polling with "changed since" (ETL), events from the source, or CDC? Which for which source?
 **G3. Hosting of connectors and pipeline.** Background services in a worker, Azure Functions, or Container Apps jobs?
 **G4. Parsing and chunking.** Markdown only first, PDF later? Chunk size and overlap?
-**G5. Embeddings and index.** Ollama locally / Azure OpenAI in cloud? pgvector or Azure AI Search?
+**G5. Embeddings and index.** Ollama locally / Azure OpenAI in cloud? pgvector or Azure AI Search? → Index store: SQL Server vectors, [ADR-0006](adr/0006-sql-server-everywhere.md). Embedding provider: still open.
 **G6. Access rights.** How do document permissions travel to the index and get applied at query time?
 
 ## H. Hosting, infra, delivery

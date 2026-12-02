@@ -19,3 +19,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0003](0003-mcp-server-separate-program.md) | MCP server is a separate program | Accepted |
 | [0004](0004-dotnet-11.md) | Use .NET 11 | Accepted |
 | [0005](0005-local-orchestration-aspire-after-spike.md) | Local orchestration with Aspire, after a spike | Proposed |
+| [0006](0006-sql-server-everywhere.md) | SQL Server everywhere (local and Azure) | Proposed |
