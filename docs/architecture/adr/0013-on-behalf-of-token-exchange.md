@@ -1,6 +1,6 @@
 # ADR-0013: On-Behalf-Of / token exchange from MCP server to API
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question E2, [ADR-0011](0011-keycloak-local-entra-id-azure.md), [ADR-0012](0012-mcp-server-validates-tokens-gateway-too.md), questions E3, E4
 

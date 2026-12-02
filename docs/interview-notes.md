@@ -90,3 +90,11 @@ A: Then the API must trust the MCP server blindly. That is the "confused deputy"
 
 **Q: How do background jobs authenticate?**
 A: With an app-only identity (client credentials locally, managed identity in Azure). They never pretend to be a user.
+
+## ADR-0014 — Roles checked in three places
+
+**Q: Where do you check permissions?**
+A: In three places. The gateway stops bad calls early. The MCP server returns `insufficient_scope` so the client can ask for more rights. The API is the final judge and also checks data rules. One permission matrix is the source, and a test fails the build if the three drift apart.
+
+**Q: What is the difference between a scope and a role?**
+A: A scope is what the client app may do for the user; the user consents to it. A role is what the user may do; an admin assigns it. A call needs both.
