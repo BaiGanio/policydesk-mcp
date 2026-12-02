@@ -291,3 +291,8 @@ A: It depends on what the source offers. For blob storage we poll and compare ET
 
 **Q: What can go wrong with CDC?**
 A: Retention. CDC cleans up old changes. If the connector was down longer than the retention window, its checkpoint LSN no longer exists. We detect that and do a full resync. Also: CDC needs the SQL Server Agent (on-premises/containers), adds a few seconds of delay, and needs read access granted by the system's owner.
+
+## ADR-0036 — Scheduled jobs and scale to zero
+
+**Q: How do you run periodic work on a serverless container platform without paying for idle time?**
+A: Not with a timer in an always-on app: min replicas = 1 burns the free grant (memory alone, about 1.3M GiB-seconds per month vs a 360k free grant). We run connectors as scheduled Container Apps jobs that start, work for seconds, and exit. Message consumers scale from zero on queue length, and search scales on HTTP. Same image, two start modes.
