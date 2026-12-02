@@ -26,3 +26,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0010](0010-one-solution-repo-layout.md) | One solution, repo layout | Accepted |
 | [0011](0011-keycloak-local-entra-id-azure.md) | Keycloak locally, Entra ID in Azure | Accepted |
 | [0012](0012-mcp-server-validates-tokens-gateway-too.md) | MCP server validates tokens, the gateway checks them too | Proposed |
+| [0013](0013-on-behalf-of-token-exchange.md) | On-Behalf-Of / token exchange from MCP server to API | Proposed |

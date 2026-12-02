@@ -79,3 +79,14 @@ A: No. The MCP spec forbids token passthrough. The MCP server gets a new token f
 
 **Q: What would an enterprise add?**
 A: Conditional access (managed devices, MFA), private networking, an allow-list of approved clients, and central security logging. We skipped them because of cost. We know where they plug in.
+
+## ADR-0013 — On-Behalf-Of / token exchange
+
+**Q: How does the backend know which user an AI agent acts for?**
+A: The MCP server swaps the user's token for a new token for the API, still in the user's name. Entra ID calls it On-Behalf-Of; Keycloak calls it token exchange (RFC 8693). The API checks the real user's roles and logs the user id.
+
+**Q: Why not call the API as the MCP server and pass the user id in a header?**
+A: Then the API must trust the MCP server blindly. That is the "confused deputy" problem: a bug or a prompt injection in the MCP server could act as any user. With token exchange, the identity provider vouches for the user, not our code.
+
+**Q: How do background jobs authenticate?**
+A: With an app-only identity (client credentials locally, managed identity in Azure). They never pretend to be a user.

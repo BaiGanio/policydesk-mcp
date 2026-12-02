@@ -12,7 +12,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 | Id | Question | Time limit | Decides |
 |---|---|---|---|
 | S1 | Do .NET 11, the MCP C# SDK, Aspire and Testcontainers work together? Can the owner work with Aspire? Does SQL Server 2025 run on the Mac with a vector query? Does the Azure SQL free offer accept `VECTOR`? | 2–3 h | [ADR-0004](adr/0004-dotnet-11.md) fallback, [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md), [ADR-0006](adr/0006-sql-server-everywhere.md) |
-| S2 | Does MCP Inspector log in through Keycloak with PKCE and call one tool on the MCP server, with the token audience checked? How does the MCP C# SDK serve the resource metadata? | 2 h | [ADR-0012](adr/0012-mcp-server-validates-tokens-gateway-too.md) |
+| S2 | Does MCP Inspector log in through Keycloak with PKCE and call one tool on the MCP server, with the token audience checked? How does the MCP C# SDK serve the resource metadata? Does Keycloak token exchange turn that token into an API token? | 2–3 h | [ADR-0012](adr/0012-mcp-server-validates-tokens-gateway-too.md), [ADR-0013](adr/0013-on-behalf-of-token-exchange.md) |
 
 ---
 
@@ -57,7 +57,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 ## E. Identity and security
 
 **E1. Identity provider.** Entra ID only, Keycloak only, or Keycloak locally + Entra ID in Azure? → [ADR-0011](adr/0011-keycloak-local-entra-id-azure.md)
-**E2. User delegation.** On-Behalf-Of flow from MCP server to API, or token pass-through, or app-only (client credentials) + user claim? Trade-offs?
+**E2. User delegation.** On-Behalf-Of flow from MCP server to API, or token pass-through, or app-only (client credentials) + user claim? Trade-offs? → [ADR-0013](adr/0013-on-behalf-of-token-exchange.md)
 **E3. Roles and scopes.** `Claims.Read`, `Claims.Write` … where are they checked: gateway, MCP server, API, or all?
 **E4. Secrets.** Managed identity + Key Vault in Azure. Locally: user-secrets, `.env`, or emulators?
 **E5. Network.** How far do we go: public endpoints with auth only, or private endpoints / VNet? (Cost!)
