@@ -200,3 +200,11 @@ A: Cost (€0 rule) and need. All consumers are in one program, so queues are en
 
 **Q: When would you need topics?**
 A: When several independent programs must each get every event. Then each gets its own subscription with its own filters and dead-letter queue.
+
+## ADR-0030 — Raw Service Bus SDK
+
+**Q: Why no messaging framework?**
+A: To learn the broker in depth: peek-lock, complete, abandon, dead-letter and delivery count are visible in our code. Our layer is thin: an outbox relay, a consumer host that routes by message type to plain handlers, and clear settlement rules. In a team I would compare it with a library such as Wolverine.
+
+**Q: When do you abandon and when do you dead-letter?**
+A: Abandon for temporary errors, so the broker retries until the max delivery count. Dead-letter right away for poison messages that will never succeed: bad JSON, unknown type, failed validation.

@@ -1,6 +1,6 @@
 # ADR-0028: Code-first contracts, committed and checked in CI
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question C4, [ADR-0010](0010-one-solution-repo-layout.md) (contract rules), [ADR-0026](0026-minimal-apis-built-in-openapi.md), [ADR-0027](0027-url-path-versioning.md), questions F5, H4, I3
 

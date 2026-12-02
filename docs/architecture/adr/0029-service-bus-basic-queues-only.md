@@ -1,6 +1,6 @@
 # ADR-0029: Azure Service Bus Basic, queues only
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question F1, [ADR-0005](0005-local-orchestration-aspire-after-spike.md) (spike S1), [ADR-0015](0015-secrets-user-secrets-managed-identity.md), [ADR-0016](0016-apim-consumption-zero-cost.md) (€0 rule), [ADR-0020](0020-network-identity-is-the-perimeter.md), questions F2, F3, F4, F5
 

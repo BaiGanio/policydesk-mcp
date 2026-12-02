@@ -41,5 +41,6 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0025](0025-ai-risks-server-enforced-confirmation.md) | AI-specific risks — server-enforced write confirmation | Accepted |
 | [0026](0026-minimal-apis-built-in-openapi.md) | Minimal APIs with built-in OpenAPI | Accepted |
 | [0027](0027-url-path-versioning.md) | API versioning in the URL path | Accepted |
-| [0028](0028-code-first-committed-contracts.md) | Code-first contracts, committed and checked in CI | Proposed |
-| [0029](0029-service-bus-basic-queues-only.md) | Azure Service Bus Basic, queues only | Proposed |
+| [0028](0028-code-first-committed-contracts.md) | Code-first contracts, committed and checked in CI | Accepted |
+| [0029](0029-service-bus-basic-queues-only.md) | Azure Service Bus Basic, queues only | Accepted |
+| [0030](0030-raw-azure-service-bus-sdk.md) | Raw Azure Service Bus SDK, no messaging framework | Proposed |
