@@ -28,7 +28,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 **A4. .NET version.** .NET 10 (LTS, supported until Nov 2028) or .NET 11 (STS, newer features, shorter support)? The local SDK is 11.0.100. → [ADR-0004](adr/0004-dotnet-11.md)
 
-**A5. CQRS.** Split reads and writes into separate models (commands vs queries)? Full CQRS, a light split (separate handlers, one database), or none? A mediator library or plain classes?
+**A5. CQRS.** Split reads and writes into separate models (commands vs queries)? Full CQRS, a light split (separate handlers, one database), or none? A mediator library or plain classes? → [ADR-0009](adr/0009-light-cqrs-plain-handlers-ef-core.md)
 
 ## B. MCP server
 
@@ -43,7 +43,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 **C1. API style.** Minimal APIs or controllers? OpenAPI generation?
 **C2. Versioning.** URL (`/v1/`) vs header? How do gateway versions/revisions map to it? Deprecation rules?
-**C3. Data store.** PostgreSQL, SQL Server or SQLite? EF Core or Dapper? → [ADR-0006](adr/0006-sql-server-everywhere.md) (engine). EF Core or Dapper: see A5.
+**C3. Data store.** PostgreSQL, SQL Server or SQLite? EF Core or Dapper? → [ADR-0006](adr/0006-sql-server-everywhere.md) (engine), [ADR-0009](adr/0009-light-cqrs-plain-handlers-ef-core.md) (EF Core).
 **C4. Contract-first or code-first?**
 
 ## D. Gateway

@@ -1,6 +1,6 @@
 # ADR-0008: Vertical slices inside each module
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question A2, [ADR-0002](0002-three-programs-modular-inside.md), question A5 (CQRS)
 
