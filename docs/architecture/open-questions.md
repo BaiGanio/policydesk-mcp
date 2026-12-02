@@ -7,7 +7,7 @@ When a question is decided, write `→ ADR-00NN` next to it.
 
 ## A. Style and structure
 
-**A1. Overall style.** Modular monolith, a few services, or full microservices?
+**A1. Overall style.** Modular monolith, a few services, or full microservices? → [ADR-0002](adr/0002-three-programs-modular-inside.md)
 - The topics (gateway, events, connectors) need **some** separate parts. How many is enough to learn, without making it heavy?
 - Question: which parts must be separate processes, and which can be modules in one process?
 
