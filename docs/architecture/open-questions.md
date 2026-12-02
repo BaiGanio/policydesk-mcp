@@ -73,7 +73,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 ## G. Connectors and ingestion
 
-**G1. Connector contract.** One interface + one adapter per country + a canonical document model?
+**G1. Connector contract.** One interface + one adapter per country + a canonical document model? → [ADR-0034](adr/0034-connector-adapters-common-document-model.md)
 **G2. Change detection.** Polling with "changed since" (ETL), events from the source, or CDC? Which for which source? Idea from F3: make Country B's legacy system a small fake database and read it with CDC.
 **G3. Hosting of connectors and pipeline.** Background services in a worker, Azure Functions, or Container Apps jobs?
 **G4. Parsing and chunking.** Markdown only first, PDF later? Chunk size and overlap?

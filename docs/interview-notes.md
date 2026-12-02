@@ -275,3 +275,11 @@ There are two main styles:
 
 **Q: What is the "claim check" pattern?**
 A: Large data is stored somewhere (blob storage, a table), and the message carries only a reference to it. The consumer fetches the data with the reference. It keeps messages small and below broker limits. We use it for document content.
+
+## ADR-0034 — Connectors and the common model
+
+**Q: How do you integrate several different source systems?**
+A: One interface, one adapter per source, and one common model. Each adapter is an anti-corruption layer: field names, date formats and codes from the source stop there. Downstream code only sees the common model. A new source is one new adapter, tested alone against a fake of that source.
+
+**Q: Why not one config-driven connector?**
+A: It only works while sources look alike. Blob storage and a legacy service do not. The mapping config slowly turns into a programming language without tests or a debugger.

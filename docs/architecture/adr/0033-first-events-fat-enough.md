@@ -1,6 +1,6 @@
 # ADR-0033: First events, "fat enough" payloads
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question F5, [ADR-0010](0010-one-solution-repo-layout.md), [ADR-0025](0025-ai-risks-server-enforced-confirmation.md), [ADR-0028](0028-code-first-committed-contracts.md), [ADR-0029](0029-service-bus-basic-queues-only.md), [ADR-0030](0030-raw-azure-service-bus-sdk.md), [ADR-0032](0032-inbox-idempotency-retries-dlq.md)
 
