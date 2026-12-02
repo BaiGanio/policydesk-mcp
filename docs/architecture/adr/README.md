@@ -47,6 +47,7 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0031](0031-polling-outbox-relay.md) | Outbox with a polling relay in the API | Accepted |
 | [0032](0032-inbox-idempotency-retries-dlq.md) | Idempotent consumers with an inbox, retries, ordering and DLQ replay | Accepted |
 | [0033](0033-first-events-fat-enough.md) | First events, "fat enough" payloads | Accepted |
-| [0034](0034-connector-adapters-common-document-model.md) | Connector adapters per country, one common document model | Proposed |
-| [0035](0035-change-detection-polling-de-cdc-bg.md) | Change detection — polling for DE, CDC on a fake legacy database for BG | Proposed |
-| [0036](0036-connectors-as-scheduled-jobs.md) | Connectors as scheduled Container Apps jobs, the rest scales to zero | Proposed |
+| [0034](0034-connector-adapters-common-document-model.md) | Connector adapters per country, one common document model | Accepted |
+| [0035](0035-change-detection-polling-de-cdc-bg.md) | Change detection — polling for DE, CDC on a fake legacy database for BG | Accepted |
+| [0036](0036-connectors-as-scheduled-jobs.md) | Connectors as scheduled Container Apps jobs, the rest scales to zero | Accepted |
+| [0037](0037-markdown-heading-chunking.md) | Markdown first, chunk by headings with a size cap | Proposed |

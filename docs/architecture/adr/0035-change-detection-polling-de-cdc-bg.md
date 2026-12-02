@@ -1,6 +1,6 @@
 # ADR-0035: Change detection — polling for DE, CDC on a fake legacy database for BG
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question G2, [ADR-0006](0006-sql-server-everywhere.md), [ADR-0019](0019-azure-container-apps-consumption.md), [ADR-0020](0020-network-identity-is-the-perimeter.md), [ADR-0031](0031-polling-outbox-relay.md), [ADR-0034](0034-connector-adapters-common-document-model.md), question G3
 

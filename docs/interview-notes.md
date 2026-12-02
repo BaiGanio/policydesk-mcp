@@ -296,3 +296,8 @@ A: Retention. CDC cleans up old changes. If the connector was down longer than t
 
 **Q: How do you run periodic work on a serverless container platform without paying for idle time?**
 A: Not with a timer in an always-on app: min replicas = 1 burns the free grant (memory alone, about 1.3M GiB-seconds per month vs a 360k free grant). We run connectors as scheduled Container Apps jobs that start, work for seconds, and exit. Message consumers scale from zero on queue length, and search scales on HTTP. Same image, two start modes.
+
+## ADR-0037 — Chunking
+
+**Q: How do you chunk documents for RAG?**
+A: By structure, not by fixed size. One chunk per section under a heading, split further at paragraph and sentence boundaries if it is too long, with a small overlap. Each chunk carries its heading path, which we embed together with the text and return in results, so answers can cite "Section 4.2". On update we replace all chunks of the old version in one transaction. Golden-file tests check the splitter.

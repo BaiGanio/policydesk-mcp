@@ -1,6 +1,6 @@
 # ADR-0036: Connectors as scheduled Container Apps jobs, the rest scales to zero
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question G3, [ADR-0002](0002-three-programs-modular-inside.md), [ADR-0016](0016-apim-consumption-zero-cost.md) (€0 rule), [ADR-0019](0019-azure-container-apps-consumption.md), [ADR-0029](0029-service-bus-basic-queues-only.md), [ADR-0035](0035-change-detection-polling-de-cdc-bg.md)
 

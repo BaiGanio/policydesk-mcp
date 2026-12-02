@@ -1,6 +1,6 @@
 # ADR-0034: Connector adapters per country, one common document model
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question G1, [ADR-0002](0002-three-programs-modular-inside.md), [ADR-0008](0008-vertical-slices-per-module.md), [ADR-0033](0033-first-events-fat-enough.md), questions G2, G3, G6
 
