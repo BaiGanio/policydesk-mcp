@@ -408,3 +408,8 @@ A: Both go through the same gateway path and the same permission matrix. The des
 
 **Q: Where do you keep tokens in a single-page app?**
 A: In memory, short-lived, never in localStorage, with a Content-Security-Policy. The enterprise-preferred pattern is a BFF (backend for frontend) that keeps tokens on the server and gives the browser only a cookie. GitHub Pages is static, so we cannot host one; I would use a BFF in production.
+
+## ADR-0054 — Teardown with least privilege
+
+**Q: How do you tear down cloud resources without giving CI broad rights?**
+A: The deploy identity only has rights on one resource group, created once by a bootstrap script. Teardown does not delete the group (that would delete the role assignments too); it runs a Complete-mode deployment of an empty template, which removes every resource inside the group, then purges soft-deleted services. It runs by hand and every night.

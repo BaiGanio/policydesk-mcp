@@ -18,7 +18,7 @@ Key docs:
 Not all exist yet; they appear as Phase 1 builds them.
 - Build: `dotnet build PolicyDesk.slnx` · Test: `dotnet test PolicyDesk.slnx`
 - Run locally: `aspire run` (from `src/PolicyDesk.AppHost`) · Desk app: `ng serve` (in `ui/desk`)
-- Azure: `azd up` · `azd down --purge` (always tear down after a session)
+- Azure: `azd up` (or the `deploy` workflow) · teardown with the `teardown` workflow, never `azd down` (ADR-0054). Always tear down after a session.
 - Demo prep: `./demo/prepare.sh`
 
 ## Who does what

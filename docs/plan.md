@@ -237,7 +237,7 @@ Exact package versions are pinned in `Directory.Packages.props` at implementatio
 | GitHub (Actions, GHCR, CodeQL, Pages) | Free for public repos | €0 | Stays |
 | Budget alert | — | — | **€1**, stays |
 
-Teardown: `azd down --purge` by hand after each session, plus the nightly `teardown.yml`.
+Teardown: the `teardown` workflow by hand after each session, plus its nightly run. It keeps `rg-policydesk` and its role assignments and deletes everything inside (ADR-0054).
 
 ---
 
