@@ -96,6 +96,8 @@ flowchart LR
 
 ## 3. Logical components (C4 level 2)
 
+> The up-to-date big picture is the "Architecture at a glance" diagram in the [README](../../README.md#architecture-at-a-glance). This section adds details per program and module.
+
 We run four programs ([ADR-0002](adr/0002-three-programs-modular-inside.md), [ADR-0017](adr/0017-own-yarp-gateway.md)). Everything else is infrastructure.
 
 ```mermaid
@@ -160,7 +162,7 @@ flowchart LR
 |---|---|---|
 | APIM (Azure only) | Checks tokens and roles on the MCP server → API hop, rate limits, logs, versions | ADR-0016, D4 |
 | Identity provider | Logs users in, issues tokens | E1 |
-| Database | Stores policy and claim data | C3 |
+| SQL Server | One server, one database per program (API, Worker). Data and vectors. | [ADR-0006](adr/0006-sql-server-everywhere.md) |
 | Broker | Carries events | F1 |
 | Search index | Stores chunks and vectors | G5 |
 | Embedding provider | Turns text into vectors | G5 |

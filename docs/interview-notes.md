@@ -174,3 +174,8 @@ A: With MCP elicitation: the server asks the user during the call. If the SDK ca
 
 **Q: Why not rely on the client to ask the user?**
 A: Tool annotations like `destructiveHint` are hints. Some clients auto-approve. A server-side check cannot be skipped.
+
+## ADR-0026 — Minimal APIs
+
+**Q: Minimal APIs or controllers?**
+A: Minimal APIs. Each vertical slice maps its own endpoint, with typed results so the OpenAPI document shows every response, and Problem Details for errors. OpenAPI comes from the built-in `Microsoft.AspNetCore.OpenApi` package and is checked in CI.

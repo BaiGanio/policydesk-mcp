@@ -22,6 +22,7 @@ Follow `docs/sessions/01-architecture-brainstorm.md`. Phase 0 ends only when the
 - Ask "why" questions. Challenge weak choices. This is a discussion, not a form.
 - Write the ADR **right after** a decision. Status `Proposed` until the owner accepts, then `Accepted`.
 - With each new ADR, add a short question and answer to `docs/interview-notes.md`.
+- When an ADR adds, removes or changes a component or a connection, update the "Architecture at a glance" diagram in `README.md` and `docs/architecture/overview.md`.
 - Keep `open-questions.md` up to date: link each closed question to its ADR.
 - If a decision depends on another one, say so and do the other one first.
 - **€0 rule:** the Azure target is €0 per month. Before any decision that adds an Azure resource, state the tier and its price per hour and per month, and offer the free option first. Any paid resource needs the owner's explicit OK. See ADR-0016.

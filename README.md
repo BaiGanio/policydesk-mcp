@@ -14,11 +14,71 @@ The domain is a small **fake insurance desk**: policies, claims and policy docum
 - **RAG ingestion** — chunk, embed and index documents, with access rights.
 - **Quality** — contract tests, integration tests, tracing, metrics.
 
+## Architecture at a glance
+
+Four programs (blue) and the services around them. Open decisions are marked *(open)*.
+
+```mermaid
+flowchart LR
+  agent["AI agent / MCP client<br/>(chat app, MCP Inspector)"]
+  idp["Identity provider<br/>Keycloak locally · Entra ID in Azure"]
+
+  subgraph PD["PolicyDesk"]
+    gw["PolicyDesk.Gateway<br/>YARP: token, role, rate limit"]
+    mcp["PolicyDesk.McpServer<br/>tools · resources · prompts"]
+    apigw["API gateway hop<br/>YARP locally · APIM in Azure"]
+    api["PolicyDesk.Api<br/>Policies · Claims · Outbox"]
+    wrk["PolicyDesk.Worker<br/>Notifier · Connectors DE/BG<br/>Ingestion · Search"]
+  end
+
+  dbApi[("SQL Server<br/>API database")]
+  dbWrk[("SQL Server<br/>Worker database + vectors")]
+  bus[["Message broker<br/>(open: F1)"]]
+  srcDE["Country A source<br/>blob storage"]
+  srcBG["Country B source<br/>legacy HTTP service"]
+  emb["Embedding provider<br/>(open: G5)"]
+  mail["Fake mailbox"]
+
+  agent -->|"1 · MCP over HTTPS<br/>user token"| gw
+  gw --> mcp
+  mcp -->|"2 · token exchange<br/>(On-Behalf-Of)"| idp
+  mcp -->|"3 · REST + API token"| apigw
+  apigw --> api
+  apigw -->|"search, documents"| wrk
+  api --> dbApi
+  api -->|"4 · events via outbox"| bus
+  bus --> wrk
+  wrk --> dbWrk
+  wrk -->|"pull changes"| srcDE
+  wrk -->|"pull changes"| srcBG
+  wrk --> emb
+  wrk --> mail
+  agent -.->|"login (PKCE)"| idp
+
+  classDef prog fill:#dbeafe,stroke:#1e40af,color:#000
+  class gw,mcp,api,wrk prog
+```
+
+| Part | Job | Decided in |
+|---|---|---|
+| **PolicyDesk.Gateway** | Front door for agents: checks token, role per route, rate limit, correlation id | [ADR-0017](docs/architecture/adr/0017-own-yarp-gateway.md) |
+| **PolicyDesk.McpServer** | MCP tools, resources and prompts for the agent. No data of its own. Swaps the user token for an API token. | [ADR-0003](docs/architecture/adr/0003-mcp-server-separate-program.md), [ADR-0013](docs/architecture/adr/0013-on-behalf-of-token-exchange.md), [ADR-0024](docs/architecture/adr/0024-full-mcp-feature-coverage.md) |
+| **API gateway hop** | YARP locally, APIM (Consumption, €0) in Azure: token, role, rate limit, versions | [ADR-0016](docs/architecture/adr/0016-apim-consumption-zero-cost.md) |
+| **PolicyDesk.Api** | System of record for policies and claims. Writes events through an outbox. | [ADR-0002](docs/architecture/adr/0002-three-programs-modular-inside.md), [ADR-0009](docs/architecture/adr/0009-light-cqrs-plain-handlers-ef-core.md) |
+| **PolicyDesk.Worker** | Sends fake emails on claim events. Pulls documents from two countries, chunks, embeds, and serves search. | [ADR-0002](docs/architecture/adr/0002-three-programs-modular-inside.md) |
+| **SQL Server** | Data and vectors. One server, one database per program. Local container, Azure SQL free offer in the cloud. | [ADR-0006](docs/architecture/adr/0006-sql-server-everywhere.md) |
+| **Identity provider** | Logs users in. Keycloak locally, Entra ID in Azure. | [ADR-0011](docs/architecture/adr/0011-keycloak-local-entra-id-azure.md) |
+
+**Where it runs:** locally with Aspire ([ADR-0005](docs/architecture/adr/0005-local-orchestration-aspire-after-spike.md)); in Azure on Container Apps, at €0 ([ADR-0019](docs/architecture/adr/0019-azure-container-apps-consumption.md)).
+More detail: [docs/architecture/overview.md](docs/architecture/overview.md).
+
 ## Status
 
 **Phase 0 — architecture brainstorming. There is no code yet.**
 
 We first agree on the architecture style, the logical components and the main decisions (as ADRs). Then we write a plan. Code starts after the plan is accepted.
+
+Progress: see the [ADR index](docs/architecture/adr/README.md) and [open questions](docs/architecture/open-questions.md).
 
 ## Where to start
 

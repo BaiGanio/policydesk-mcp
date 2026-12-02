@@ -42,7 +42,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 ## C. Backend API (system of record)
 
-**C1. API style.** Minimal APIs or controllers? OpenAPI generation?
+**C1. API style.** Minimal APIs or controllers? OpenAPI generation? → [ADR-0026](adr/0026-minimal-apis-built-in-openapi.md)
 **C2. Versioning.** URL (`/v1/`) vs header? How do gateway versions/revisions map to it? Deprecation rules?
 **C3. Data store.** PostgreSQL, SQL Server or SQLite? EF Core or Dapper? → [ADR-0006](adr/0006-sql-server-everywhere.md) (engine), [ADR-0009](adr/0009-light-cqrs-plain-handlers-ef-core.md) (EF Core).
 **C4. Contract-first or code-first?**
