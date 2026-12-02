@@ -85,7 +85,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **H1. Local orchestration.** Docker Compose or Aspire (formerly .NET Aspire) AppHost? → [ADR-0005](adr/0005-local-orchestration-aspire-after-spike.md) (waits for spike S1)
 **H2. Cloud hosting.** Azure Container Apps, App Service, AKS, or the k3s homelab for some parts? → [ADR-0019](adr/0019-azure-container-apps-consumption.md)
 **H3. Infrastructure as code.** Bicep, Terraform, or `azd`? → [ADR-0041](adr/0041-bicep-and-azd.md)
-**H4. CI/CD.** GitHub Actions. Which checks run on every PR?
+**H4. CI/CD.** GitHub Actions. Which checks run on every PR? → [ADR-0050](adr/0050-github-actions-ci-manual-deploy.md) (test steps wait for I3)
 **H5. Cost guardrails.** Budget alert, teardown script, which resources may stay. → €0 rule in [ADR-0016](adr/0016-apim-consumption-zero-cost.md)
 
 ## I. Quality
@@ -94,7 +94,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **I2. Resilience.** `Microsoft.Extensions.Http.Resilience` standard handler? Timeouts, retries, circuit breakers — where? → [ADR-0043](adr/0043-resilience-and-idempotency-keys.md)
 **I3. Test strategy.** Unit / integration (Testcontainers) / fake external systems (WireMock.Net) / contract tests (OpenAPI diff, MCP `tools/list` snapshot, Pact?) / end-to-end with an MCP client. → **Later** (owner, 2026-12-02). Decide before the CI setup in Phase 1. Open points:
   - When end-to-end tests run: on every PR, or on `main` + nightly + by hand.
-  - Repo public or private (GitHub Actions free minutes).
+  - ~~Repo public or private~~ → **public**, decided in [ADR-0050](adr/0050-github-actions-ci-manual-deploy.md).
   - Draft layers: unit (xUnit v3); integration (Testcontainers, ASP.NET Core test server); fakes (WireMock.Net, Azurite); contract (OpenAPI drift + oasdiff, event and MCP snapshots with Verify, permission matrix); architecture tests; end-to-end (Aspire testing + MCP client).
 
 **I4. Definition of done** for a feature. → [ADR-0044](adr/0044-definition-of-done.md), [checklist](../guidelines/definition-of-done.md)

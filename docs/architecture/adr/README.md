@@ -63,3 +63,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0047](0047-conventional-commits.md) | Conventional Commits | Accepted |
 | [0048](0048-github-issues-milestones-board.md) | GitHub Issues, milestones per phase, one project board | Accepted |
 | [0049](0049-one-semver-for-the-repo.md) | One SemVer version for the whole repo, releases per milestone | Proposed |
+| [0050](0050-github-actions-ci-manual-deploy.md) | GitHub Actions CI, manual deploy with nightly teardown, public repo | Proposed |

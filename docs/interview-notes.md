@@ -382,3 +382,11 @@ A: Every branch starts from a GitHub issue with testable acceptance criteria. Mi
 
 **Q: How do you version releases?**
 A: One SemVer version for the repo, because all programs ship together. One minor version per milestone, each with a demo, a GitHub Release with notes generated from Conventional Commits, and container images tagged with the version and the commit SHA. Deployments use a version, never `latest`. The API's `/v1` is a separate contract version.
+
+## ADR-0050 — CI/CD
+
+**Q: How does your pipeline deploy to Azure without secrets?**
+A: OIDC. GitHub Actions gets a short-lived token from GitHub, and Entra ID trusts it through a federated credential limited to this repo's `main` branch and the deploy workflows. No client secret is stored anywhere. The deploy identity has rights only on one resource group.
+
+**Q: How do you keep cloud costs at zero?**
+A: Deploy by hand before a session; teardown by hand after, plus a nightly teardown as a safety net. Only resources with no fixed fee may stay.
