@@ -95,6 +95,10 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **I4. Definition of done** for a feature.
 **I5. Test-first (TDD) or test-after?** Strict TDD everywhere, or TDD for domain logic and test-after for wiring and infrastructure?
 
+## K. User interface
+
+**K1. Do we build our own UI?** Or only use existing tools for the demo (an MCP client, MCP Inspector, the Aspire dashboard, a fake mailbox web page)? If we build one: what for, and when?
+
 ## J. Working style
 
 **J1. Branching and PRs.** Trunk-based with short branches? PR template?

@@ -1,6 +1,6 @@
 # ADR-0006: SQL Server everywhere (local and Azure)
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open questions C3, G5, [ADR-0005](0005-local-orchestration-aspire-after-spike.md) (spike S1)
 
@@ -45,6 +45,25 @@ Rules:
 - Tests run against a real SQL Server 2025 container (Testcontainers), never an in-memory fake.
 - Before a live demo, run one query to wake the Azure database.
 
+### Vector search: exact, no index
+
+Search uses **exact search**: SQL computes the distance from the question to every allowed chunk, then takes the top results.
+
+```sql
+SELECT TOP 5 ChunkId, Text
+FROM search.Chunks
+WHERE AllowedGroup IN (@groups)
+ORDER BY VECTOR_DISTANCE('cosine', Embedding, @q);
+```
+
+Why:
+- Our data is small (about 10 documents, a few hundred chunks). Exact search takes a few milliseconds.
+- Results are always exactly correct.
+- It behaves the same on SQL Server 2025 and Azure SQL. (Vector indexes are GA in Azure SQL, but EF Core docs call them experimental in SQL Server.)
+- The permission filter (G6) is simple. With an approximate index, a filter can remove most of the top results.
+
+We do **not** use a DiskANN index (an approximate "neighbour map" for millions of vectors) in the first version.
+
 ## Consequences
 
 - Good: zero database cost in Azure. Vector search without a second store.
@@ -53,5 +72,7 @@ Rules:
   1. The SQL Server 2025 container starts on the owner's Mac and runs a `VECTOR_DISTANCE` query through EF Core.
   2. A free-offer Azure SQL database accepts a `VECTOR` column and a `VECTOR_DISTANCE` query. Delete it after.
   - If one fails: a new ADR, and we switch to PostgreSQL.
+- **Later learning step (optional):** load about 50,000 fake chunks, add a DiskANN index, and compare speed and result quality with exact search. New ADR if we keep the index.
+- **Fallback for search only:** if SQL Server vectors do not work as expected (spike S1 or later), move **only the Search module's store** to PostgreSQL + pgvector. Policy and claim data stay on SQL Server. This is cheap because the Search module owns its data (ADR-0002, rule 1). Cost: one more local container, and a paid database in Azure. Needs a new ADR.
 - Data access (EF Core or Dapper) is decided in A5 (CQRS).
 - The embedding provider is still open in G5.
