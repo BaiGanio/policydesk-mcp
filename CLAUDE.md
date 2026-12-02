@@ -24,6 +24,7 @@ Follow `docs/sessions/01-architecture-brainstorm.md`. Phase 0 ends only when the
 - With each new ADR, add a short question and answer to `docs/interview-notes.md`.
 - Keep `open-questions.md` up to date: link each closed question to its ADR.
 - If a decision depends on another one, say so and do the other one first.
+- **€0 rule:** the Azure target is €0 per month. Before any decision that adds an Azure resource, state the tier and its price per hour and per month, and offer the free option first. Any paid resource needs the owner's explicit OK. See ADR-0016.
 - Check facts that change often (library versions, Azure tiers and prices, MCP spec, SDK APIs) against current docs before you recommend them. Say when you are not sure.
 
 ## Writing rules

@@ -103,3 +103,16 @@ A: A scope is what the client app may do for the user; the user consents to it. 
 
 **Q: How do you handle secrets?**
 A: The best secret is the one you do not have. In Azure, every program uses a managed identity for SQL, the broker, storage and token exchange, so there are no passwords. Key Vault holds only what cannot use a managed identity. Locally, Aspire generates passwords into .NET user-secrets, outside the repo. CI scans for secrets, and GitHub push protection blocks known patterns.
+
+## ADR-0015 / ADR-0016 — APIM on a €0 budget
+
+**Q: How did you use API Management without paying for it?**
+A: The Consumption tier includes 1M calls per month. It cannot hold long-running SSE connections, so it cannot front the MCP server. It can front the plain REST API behind the MCP server. There it does JWT validation, roles per route, rate limits, quotas, versions and logging. The MCP server validates its own tokens, so that hop is still secure.
+
+**Q: How do you control cloud cost?**
+A: A €0 target, free tiers only, a €1 budget alert, and teardown after each session. Any paid resource needs explicit approval with its hourly price.
+
+## ADR-0017 — Own YARP gateway
+
+**Q: Why build your own gateway when you have APIM?**
+A: APIM's free tier cannot front the MCP server (no long-running SSE), and there is no APIM locally. A small YARP gateway does the same checks (JWT, role per route, rate limit, correlation id) locally and in front of the MCP server in Azure, at zero cost. One permission matrix drives both gateways, and one test checks that they agree.

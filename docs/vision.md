@@ -54,4 +54,4 @@ Seed size: ~50 policies, ~200 claims, ~10 documents.
 
 ## Cost rule
 
-Azure costs money. Use the cheapest tiers. Set a budget alert. Delete cloud resources after each working session unless we decide otherwise.
+The Azure target is **€0 per month**. Use free tiers and free offers only. Any paid resource needs the owner's explicit OK first. Set a budget alert at €1. Delete cloud resources after each session if they can cost money. See [ADR-0016](architecture/adr/0016-apim-consumption-zero-cost.md).

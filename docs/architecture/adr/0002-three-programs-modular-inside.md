@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-02
+- **Amended by:** [ADR-0017](0017-own-yarp-gateway.md) (a fourth program: the YARP gateway)
 - **Related:** open question A1, [overview.md](../overview.md) quality attributes
 
 ## Context

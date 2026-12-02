@@ -1,6 +1,6 @@
 # ADR-0015: Secrets — user-secrets locally, managed identity in Azure
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Related:** open question E4, [ADR-0005](0005-local-orchestration-aspire-after-spike.md), [ADR-0011](0011-keycloak-local-entra-id-azure.md), [ADR-0013](0013-on-behalf-of-token-exchange.md), question H4
 

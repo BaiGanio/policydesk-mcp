@@ -49,9 +49,9 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 
 ## D. Gateway
 
-**D1. Cloud gateway.** Azure API Management — which tier (Consumption, Developer, Basic v2, Standard v2)? Which policies do we need, and does the tier support them? Check prices.
-**D2. APIM MCP features.** APIM can expose REST APIs as MCP servers and front existing MCP servers. Use that, or plain HTTP pass-through? (Check current docs and status.)
-**D3. Local development.** No gateway locally, a simple reverse proxy (e.g. YARP), or the APIM self-hosted gateway in Docker?
+**D1. Cloud gateway.** Azure API Management — which tier (Consumption, Developer, Basic v2, Standard v2)? Which policies do we need, and does the tier support them? Check prices. → [ADR-0016](adr/0016-apim-consumption-zero-cost.md) (Consumption, €0)
+**D2. APIM MCP features.** APIM can expose REST APIs as MCP servers and front existing MCP servers. Use that, or plain HTTP pass-through? (Check current docs and status.) → [ADR-0016](adr/0016-apim-consumption-zero-cost.md) (not in main path; optional on the free AI Gateway preview)
+**D3. Local development.** No gateway locally, a simple reverse proxy (e.g. YARP), or the APIM self-hosted gateway in Docker? → [ADR-0017](adr/0017-own-yarp-gateway.md)
 **D4. Policy as code.** How do we keep APIM policies in Git and deploy them?
 
 ## E. Identity and security
@@ -86,7 +86,7 @@ A spike is a small, time-limited, throwaway test. It answers one question with f
 **H2. Cloud hosting.** Azure Container Apps, App Service, AKS, or the k3s homelab for some parts?
 **H3. Infrastructure as code.** Bicep, Terraform, or `azd`?
 **H4. CI/CD.** GitHub Actions. Which checks run on every PR?
-**H5. Cost guardrails.** Budget alert, teardown script, which resources may stay.
+**H5. Cost guardrails.** Budget alert, teardown script, which resources may stay. → €0 rule in [ADR-0016](adr/0016-apim-consumption-zero-cost.md)
 
 ## I. Quality
 

@@ -47,7 +47,7 @@ Each scenario is a concrete check. Later phases use them as "done when" items.
 
 **QA-5 Low cost + local-first**
 - One command starts the whole system locally.
-- Azure costs stay under €10 per month. A budget alert warns before that.
+- Azure costs stay at €0 per month (ADR-0016). A budget alert at €1 warns of any spend.
 - One command deletes all cloud resources.
 
 ### Known tension
@@ -96,7 +96,7 @@ flowchart LR
 
 ## 3. Logical components (C4 level 2)
 
-We run three programs ([ADR-0002](adr/0002-three-programs-modular-inside.md)). Everything else is infrastructure.
+We run four programs ([ADR-0002](adr/0002-three-programs-modular-inside.md), [ADR-0017](adr/0017-own-yarp-gateway.md)). Everything else is infrastructure.
 
 ```mermaid
 flowchart LR
@@ -130,10 +130,13 @@ flowchart LR
   gw -. validates tokens .-> idp
 ```
 
+> **Gateway placement (ADR-0016, ADR-0017):** "Gateway" in the diagrams is logical. Locally, our own YARP gateway (`PolicyDesk.Gateway`) fronts both hops. In Azure, the YARP gateway fronts the agent → MCP server hop, and APIM (Consumption tier) fronts the MCP server → API hop.
+
 ### Our programs
 
 | Program | Modules | Owns (data) | Talks to | Sync / async |
 |---|---|---|---|---|
+| **Gateway** (YARP) | Token check, role per route, rate limit, correlation id | Nothing | MCP server, API, Worker search | Sync (HTTP, streaming) |
 | **MCP server** | Tools | Nothing | API and Worker search, through the gateway | Sync (HTTP) |
 | **Policy & Claims API** | Policies, Claims, Outbox | Policies, claims, notes, outbox rows | Database; broker (through the outbox relay) | Sync in, async out |
 | **Worker** | Notifier, Connector DE, Connector BG, Ingestion, Search | Search index; processed-message log; connector checkpoints | Broker, country sources, embedding provider, search index, fake mailbox | Async in; sync HTTP for search |
@@ -155,7 +158,7 @@ flowchart LR
 
 | Part | Job | Decided in |
 |---|---|---|
-| Gateway | Checks tokens and roles, rate limits, logs, versions | D1–D4 |
+| APIM (Azure only) | Checks tokens and roles on the MCP server → API hop, rate limits, logs, versions | ADR-0016, D4 |
 | Identity provider | Logs users in, issues tokens | E1 |
 | Database | Stores policy and claim data | C3 |
 | Broker | Carries events | F1 |

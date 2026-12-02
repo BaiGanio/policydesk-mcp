@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-02
+- **Amended by:** [ADR-0016](0016-apim-consumption-zero-cost.md) (rule 6: in Azure, APIM fronts only the MCP server → API hop)
 - **Related:** open question B5, [ADR-0003](0003-mcp-server-separate-program.md), [ADR-0011](0011-keycloak-local-entra-id-azure.md), questions D2, D3, E2, E3
 
 ## Context
