@@ -163,3 +163,14 @@ A: They are client features the server can ask for. Sampling: the server asks th
 
 **Q: Which MCP features did you not use, and why?**
 A: Resource subscriptions, because they need a long-lived stream and our server is stateless; roots, because we are not a file-system server. Completion and sampling are planned as later extras. Every feature is listed in a feature map with the reason.
+
+## ADR-0025 — AI-specific risks
+
+**Q: How do you protect against prompt injection?**
+A: We cannot stop an agent from reading bad text, so we limit what it can do. The API checks the real user's rights, so injected text never does more than the user may do. Untrusted text is returned only in named data fields. Every write needs a human "yes" that the server enforces, and all writes are audited.
+
+**Q: How does the server get a human "yes"?**
+A: With MCP elicitation: the server asks the user during the call. If the SDK cannot do it, a two-step tool: the first call returns a preview and a single-use code bound to the user, claim and text; the second call with the code writes.
+
+**Q: Why not rely on the client to ask the user?**
+A: Tool annotations like `destructiveHint` are hints. Some clients auto-approve. A server-side check cannot be skipped.

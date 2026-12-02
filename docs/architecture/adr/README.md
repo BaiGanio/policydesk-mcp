@@ -38,3 +38,4 @@ An ADR is a short file that records **one** important decision: the context, the
 | [0022](0022-stateless-mcp-server.md) | Stateless MCP server | Proposed |
 | [0023](0023-task-shaped-mcp-tools.md) | Few task-shaped MCP tools, with a design guideline | Proposed |
 | [0024](0024-full-mcp-feature-coverage.md) | Show all of MCP — tools, resources, prompts, and a feature map | Proposed |
+| [0025](0025-ai-risks-server-enforced-confirmation.md) | AI-specific risks — server-enforced write confirmation | Proposed |
